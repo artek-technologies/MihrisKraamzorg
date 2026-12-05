@@ -815,12 +815,6 @@ header {
 }
 </style>
 
-<!-- EmailJS CDN -->
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-<script>
-  // Initialize EmailJS - Vervang met je eigen public key
-  emailjs.init("user_1234567890abcdef");
-</script>
 </head>
 <body>
 <div class="scroll-indicator">
@@ -874,7 +868,7 @@ header {
 </div>
 <div class="row row-2">
 <label class="fl">
-<input name="telefoon" pattern="^[0-9+\s()\-\ ]{6,}$" placeholder=" " type="tel" required>
+<input name="telefoon" pattern="[0-9+\s\(\)\-]{6,}" placeholder=" " type="tel" required>
 <span data-required="true">Telefoon</span>
 </label>
 <label class="fl">
@@ -1213,54 +1207,28 @@ form.addEventListener('submit', async (e) => {
   submitBtn.disabled = true;
   
   try {
-    // Try EmailJS first (primary method)
-    const emailData = {
-      to_email: 'mihriskraamzorg@hotmail.com',
-      from_name: get('naam').value,
-      from_email: get('email').value,
-      phone: get('telefoon').value,
-      due_date: get('due_date').value,
-      zorgverzekeraar: get('zorgverzekeraar').value || 'Niet opgegeven',
-      plaats: get('plaats').value || 'Niet opgegeven',
-      bericht: get('bericht').value || 'Geen toelichting opgegeven'
-    };
-
-    // Try EmailJS first
-    try {
-      await emailjs.send('service_1234567', 'template_1234567', emailData);
-      showMessage('Bedankt! Je aanmelding is succesvol verzonden. We nemen binnen 1 werkdag contact met je op.', 'success');
-      form.reset();
-      // Reset border colors
-      form.querySelectorAll('input, textarea').forEach(el => {
-        el.style.borderColor = '';
-      });
-      return; // Success, exit function
-    } catch (emailjsError) {
-      console.warn('EmailJS failed, trying PHP fallback:', emailjsError);
-      
-      // Fallback to PHP service
-      const formData = new FormData(form);
-      const response = await fetch('send-email.php', {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
-      
-      if (response.ok) {
-        showMessage('Bedankt! Je aanmelding is succesvol verzonden. We nemen binnen 1 werkdag contact met je op.', 'success');
-        form.reset();
-        // Reset border colors
-        form.querySelectorAll('input, textarea').forEach(el => {
-          el.style.borderColor = '';
-        });
-      } else {
-        throw new Error('Both email services failed');
+    // Verstuur via de eigen server (send-email.php)
+    const formData = new FormData(form);
+    const response = await fetch('send-email.php', {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
       }
+    });
+
+    if (!response.ok) {
+      throw new Error('Verzenden mislukt');
     }
+
+    showMessage('Bedankt! Je aanmelding is succesvol verzonden. We nemen binnen 1 werkdag contact met je op.', 'success');
+    form.reset();
+    // Reset border colors
+    form.querySelectorAll('input, textarea').forEach(el => {
+      el.style.borderColor = '';
+    });
   } catch (error) {
-    console.error('All email methods failed:', error);
+    console.error('Verzenden mislukt:', error);
     // Final fallback: mailto link
     const mailtoLink = createMailtoLink();
     showMessage(`Er is een technische fout opgetreden. Klik <a href="${mailtoLink}" target="_blank" style="color: var(--brand); text-decoration: underline;">hier</a> om direct een email te versturen.`, 'error');

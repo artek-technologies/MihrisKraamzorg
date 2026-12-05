@@ -1,12 +1,12 @@
 <?php
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Origin: https://mihriskraamzorg.nl');
 header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
-// Enable error reporting for debugging
+// Geen foutmeldingen naar de bezoeker; wel loggen op de server
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 ini_set('log_errors', 1);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -26,8 +26,11 @@ if (empty($input)) {
     }
 }
 
-// Log what we received for debugging
-error_log("Form data received: " . print_r($input, true));
+// Honeypot: bots vullen dit verborgen veld in; doe dan alsof het gelukt is
+if (!empty($input['_honey'])) {
+    echo json_encode(['success' => true]);
+    exit;
+}
 
 // Validate required fields
 $required_fields = ['naam', 'email', 'telefoon', 'due_date'];
@@ -89,7 +92,7 @@ $headers = [
 $mail_sent = mail($to, $subject, $message, implode("\r\n", $headers));
 
 // Log the attempt with more details
-error_log("Email send attempt to $to: " . ($mail_sent ? 'SUCCESS' : 'FAILED'));
+error_log("Email send attempt: " . ($mail_sent ? 'SUCCESS' : 'FAILED'));
 error_log("Email subject: $subject");
 error_log("Email message length: " . strlen($message));
 error_log("Server: " . $_SERVER['HTTP_HOST']);
@@ -115,14 +118,14 @@ if ($mail_sent) {
     ];
     
     $user_mail_sent = mail($input['email'], $user_subject, $user_message, implode("\r\n", $user_headers));
-    error_log("User confirmation email to {$input['email']}: " . ($user_mail_sent ? 'SUCCESS' : 'FAILED'));
+    error_log("User confirmation email: " . ($user_mail_sent ? 'SUCCESS' : 'FAILED'));
     
     echo json_encode([
         'success' => true,
         'message' => 'Aanmelding succesvol verzonden! We nemen binnen 1 werkdag contact met je op.'
     ]);
 } else {
-    error_log("Failed to send email to $to");
+    error_log("Failed to send email");
     http_response_code(500);
     echo json_encode(['error' => 'Failed to send email. Please try again or contact us directly.']);
 }
