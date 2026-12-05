@@ -61,7 +61,7 @@ Vercel deployt vanuit de repository. Pull requests krijgen een previewomgeving; 
 
 ## Privacy
 
-Het formulier vraagt optioneel om BSN en polisnummer, alleen om de kraamzorg aan te vragen. Het privacybeleid staat in `privacy-policy.html`. Openstaande punten die de klant moet bevestigen staan in `docs/open-punten-privacy.md`.
+Het formulier vraagt optioneel om het polisnummer (het BSN wordt bewust niet gevraagd, besluit klant 2026-12-05), alleen om de kraamzorg aan te vragen. Het privacybeleid staat in `privacy-policy.html`. Openstaande punten die de klant moet bevestigen staan in `docs/open-punten-privacy.md`.
 
 ## Kwaliteit
 

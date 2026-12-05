@@ -19,15 +19,6 @@ const stripMultiLine = (s) =>
     .replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u2028\u2029]/g, '')
     .trim();
 
-export function bsnIsValid(bsn) {
-  if (!/^\d{9}$/.test(bsn) || /^0+$/.test(bsn)) return false;
-  const d = bsn.split('').map(Number);
-  let sum = 0;
-  for (let i = 0; i < 8; i++) sum += d[i] * (9 - i);
-  sum -= d[8];
-  return sum % 11 === 0;
-}
-
 function amsterdamToday(now) {
   // en-CA geeft YYYY-MM-DD
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(now);
@@ -95,9 +86,6 @@ export function validate(input, now = new Date()) {
   data.zorgverzekeraar = str('zorgverzekeraar', { max: 100 });
   data.plaats = str('plaats', { max: 100 });
 
-  data.bsn = str('bsn', { max: 9 });
-  if (data.bsn && !bsnIsValid(data.bsn)) fields.push('bsn');
-
   data.polisnummer = str('polisnummer', { max: 30 });
   if (data.polisnummer && !/^[A-Za-z0-9-]{1,30}$/.test(data.polisnummer)) fields.push('polisnummer');
 
@@ -121,7 +109,6 @@ export function buildMail(d) {
     `Uitgerekende datum: ${d.due_date}`,
     `Zorgverzekeraar: ${d.zorgverzekeraar || '-'}`,
     `Plaats: ${d.plaats || '-'}`,
-    `BSN: ${d.bsn || '-'}`,
     `Polisnummer: ${d.polisnummer || '-'}`,
     '',
     'Bericht:',

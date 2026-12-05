@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
-import { validate, bsnIsValid, createHandler, createRateLimiter } from '../api/aanmelding.js';
+import { validate, createHandler, createRateLimiter } from '../api/aanmelding.js';
 
 const NOW = new Date('2026-12-05T10:00:00Z');
-const VALID_BSN = '111222333';
+const CANARY = 'POL-CANARY-123';
 const base = (o = {}) => ({
   naam: 'Test Persoon',
   email: 'test@example.nl',
@@ -12,7 +12,6 @@ const base = (o = {}) => ({
   due_date: '2027-03-01',
   zorgverzekeraar: 'Testverzekeraar',
   plaats: 'Teststad',
-  bsn: '',
   polisnummer: '',
   bericht: '',
   consent: true,
@@ -28,8 +27,8 @@ const failsOn = (o, f) => {
 
 // ---- validatie ----
 test('geldige aanvraag zonder optionele velden', () => assert.equal(bad({}).ok, true));
-test('geldige aanvraag met bsn, polis, bericht', () =>
-  assert.equal(bad({ bsn: VALID_BSN, polisnummer: 'AB-123456', bericht: 'Hallo\nwereld' }).ok, true));
+test('geldige aanvraag met polis en bericht', () =>
+  assert.equal(bad({ polisnummer: 'AB-123456', bericht: 'Hallo\nwereld' }).ok, true));
 test('verplichte velden', () => {
   for (const f of ['naam', 'email', 'telefoon', 'due_date']) failsOn({ [f]: '' }, f);
   for (const f of ['naam', 'email', 'telefoon', 'due_date']) failsOn({ [f]: undefined }, f);
@@ -37,7 +36,6 @@ test('verplichte velden', () => {
 test('types: niet-strings worden geweigerd', () => {
   failsOn({ naam: 5 }, 'naam');
   failsOn({ email: ['a@b.nl'] }, 'email');
-  failsOn({ bsn: 111222333 }, 'bsn');
   assert.equal(validate('x', NOW).ok, false);
   assert.equal(validate([], NOW).ok, false);
   assert.equal(validate(null, NOW).ok, false);
@@ -66,13 +64,10 @@ test('datum: verleden, vandaag, ver weg, ongeldig', () => {
   failsOn({ due_date: '05-12-2027' }, 'due_date');
   failsOn({ due_date: 'morgen' }, 'due_date');
 });
-test('elfproef bsn', () => {
-  for (const b of [VALID_BSN, '123456782', '999999990']) assert.equal(bsnIsValid(b), true, b);
-  for (const b of ['111222334', '123456789', '000000000', '12345678', '1234567890', '12345678a']) assert.equal(bsnIsValid(b), false, b);
-  failsOn({ bsn: '111222334' }, 'bsn');
-  failsOn({ bsn: '12345678' }, 'bsn');
-  failsOn({ bsn: '1112 22333' }, 'bsn');
-  assert.equal(bad({ bsn: '' }).ok, true);
+test('bsn wordt niet meer gevraagd: een meegestuurd bsn-veld wordt genegeerd', () => {
+  const r = bad({ bsn: '111222333' });
+  assert.equal(r.ok, true);
+  assert.equal('bsn' in r.data, false);
 });
 test('polisnummer', () => {
   assert.equal(bad({ polisnummer: 'a'.repeat(30) }).ok, true);
@@ -198,9 +193,9 @@ test('rate limiter: venster loopt af, map blijft begrensd', () => {
 });
 
 // ---- verzenden ----
-test('verzenden: juiste Brevo-aanroep, BSN niet in logs', async () => {
+test('verzenden: juiste Brevo-aanroep, polisnummer niet in logs', async () => {
   const { handler, logs, calls } = setup();
-  const r = await run(handler, { body: base({ bsn: VALID_BSN, polisnummer: 'AB-99', bericht: 'Hoi', naam: 'Jan <b>"x"</b>' }) });
+  const r = await run(handler, { body: base({ polisnummer: 'AB-99', bericht: 'Hoi', naam: 'Jan <b>"x"</b>' }) });
   assert.equal(r.statusCode, 200);
   assert.equal(calls.length, 1);
   const { url, init } = calls[0];
@@ -213,11 +208,11 @@ test('verzenden: juiste Brevo-aanroep, BSN niet in logs', async () => {
   assert.equal(b.replyTo.email, 'test@example.nl');
   assert.ok(!/[<>"]/.test(b.replyTo.name));
   assert.equal(b.subject, 'Nieuwe aanmelding via website');
-  assert.ok(b.textContent.includes(`BSN: ${VALID_BSN}`));
+  assert.ok(!b.textContent.includes('BSN'));
   assert.ok(b.textContent.includes('Polisnummer: AB-99'));
   assert.ok(!('htmlContent' in b));
   const logText = JSON.stringify(logs);
-  for (const secret of [VALID_BSN, 'test@example.nl', '06 12345678', 'Test Persoon', 'Hoi', ENV.BREVO_API_KEY]) {
+  for (const secret of [CANARY, 'test@example.nl', '06 12345678', 'Test Persoon', 'Hoi', ENV.BREVO_API_KEY]) {
     assert.ok(!logText.includes(secret), `lek: ${secret}`);
   }
   assert.deepEqual(logs, [['aanmelding_verzonden', 200, null]]);
@@ -228,29 +223,29 @@ test('console-uitvoer bevat geen persoonsgegevens (default logger)', async () =>
   console.log = (...a) => out.push(a.join(' '));
   try {
     const handler = createHandler({ fetch: () => async () => ({ ok: false, status: 500 }), env: () => ENV, now: () => NOW });
-    const r = await run(handler, { body: base({ bsn: VALID_BSN }) });
+    const r = await run(handler, { body: base({ polisnummer: CANARY }) });
     assert.equal(r.statusCode, 502);
   } finally {
     console.log = orig;
   }
-  assert.ok(out.length === 1 && !out[0].includes(VALID_BSN) && !out[0].includes('example.nl'));
+  assert.ok(out.length === 1 && !out[0].includes(CANARY) && !out[0].includes('example.nl'));
 });
 test('provider-fout: 502 generiek, zonder details', async () => {
   const { handler, logs } = setup({ fetch: async () => ({ ok: false, status: 401, text: async () => 'geheim detail' }) });
-  const r = await run(handler, { body: base({ bsn: VALID_BSN }) });
+  const r = await run(handler, { body: base({ polisnummer: CANARY }) });
   assert.equal(r.statusCode, 502);
   assert.deepEqual(r.json(), { error: 'verzenden_mislukt' });
   assert.deepEqual(logs, [['aanmelding_fout', 502, 'provider_401']]);
 });
 test('netwerkfout of timeout: 502', async () => {
   const boom = async () => {
-    throw new Error(`ECONNRESET ${VALID_BSN}`);
+    throw new Error(`ECONNRESET ${CANARY}`);
   };
   const { handler, logs } = setup({ fetch: boom });
-  const r = await run(handler, { body: base({ bsn: VALID_BSN }) });
+  const r = await run(handler, { body: base({ polisnummer: CANARY }) });
   assert.equal(r.statusCode, 502);
   assert.ok(!r.body.includes('ECONNRESET'));
-  assert.ok(!JSON.stringify(logs).includes(VALID_BSN));
+  assert.ok(!JSON.stringify(logs).includes(CANARY));
 });
 test('ontbrekende env: 500 generiek, één logregel zonder waarden', async () => {
   for (const k of Object.keys(ENV)) {

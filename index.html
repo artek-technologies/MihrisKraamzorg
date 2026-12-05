@@ -467,11 +467,8 @@ main:focus{outline:none}
           </div>
           <fieldset class="sensitive">
             <legend>Voor de aanvraag bij je zorgverzekeraar <span class="opt">(optioneel)</span></legend>
-            <p class="hint" id="h-gevoelig">We vragen je BSN en polisnummer alleen om je kraamzorg bij je zorgverzekeraar aan te vragen en je zorg te plannen. Je gegevens gaan via een beveiligde verbinding naar ons. Liever niet invullen? Dat mag, je kunt ze later telefonisch doorgeven. Lees meer in ons <a href="privacy-policy.html">privacybeleid</a>.</p>
+            <p class="hint" id="h-gevoelig">We vragen je polisnummer alleen om je kraamzorg bij je zorgverzekeraar aan te vragen en je zorg te plannen. Je gegevens gaan via een beveiligde verbinding naar ons. Liever niet invullen? Dat mag, je kunt het later telefonisch doorgeven. Lees meer in ons <a href="privacy-policy.html">privacybeleid</a>.</p>
             <div class="row">
-              <label class="field"><span class="lbl">BSN-nummer <span class="opt">(optioneel)</span></span>
-                <input name="bsn" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="12" data-desc="h-gevoelig">
-                <span class="err-msg" id="e-bsn"><svg aria-hidden="true"><use href="#i-alert"/></svg><span>Dit BSN klopt niet. Een BSN heeft 9 cijfers. Laat het leeg als je het liever later doorgeeft.</span></span></label>
               <label class="field"><span class="lbl">Polisnummer <span class="opt">(optioneel)</span></span>
                 <input name="polisnummer" type="text" autocomplete="off" spellcheck="false" maxlength="40" data-desc="h-gevoelig">
                 <span class="err-msg" id="e-polisnummer"><svg aria-hidden="true"><use href="#i-alert"/></svg><span>Gebruik alleen letters, cijfers en streepjes (maximaal 30 tekens).</span></span></label>
@@ -834,23 +831,16 @@ main:focus{outline:none}
   var maxIso=new Date(Date.UTC(now.getFullYear(),now.getMonth()+12,now.getDate())).toISOString().slice(0,10);
   due.min=todayIso;due.max=maxIso;
 
-  function cleanBsn(v){return v.replace(/[\s.]/g,'')}
-  function bsnOk(v){
-    if(!/^\d{9}$/.test(v)||/^0+$/.test(v))return false;
-    var s=0,i;for(i=0;i<8;i++)s+=Number(v.charAt(i))*(9-i);
-    s-=Number(v.charAt(8));return s%11===0;
-  }
   /* Regels: gelijk aan de server, of milder */
   var rules={
     naam:function(v){v=v.trim();return v.length>=2&&v.length<=100},
     email:function(v){v=v.trim();return v.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)},
     telefoon:function(v){v=v.trim();var d=v.replace(/\D/g,'').length;return v.length<=20&&/^\+?[0-9 ()-]+$/.test(v)&&d>=8&&d<=15},
     due_date:function(v){return /^\d{4}-\d{2}-\d{2}$/.test(v)&&v>=todayIso&&v<=maxIso},
-    bsn:function(v){v=cleanBsn(v);return v===''||bsnOk(v)},
     polisnummer:function(v){v=v.replace(/\s/g,'');return v===''||/^[A-Za-z0-9-]{1,30}$/.test(v)}
   };
-  var ORDER=['naam','email','telefoon','due_date','zorgverzekeraar','plaats','bsn','polisnummer','bericht','consent'];
-  var CHECKED=['naam','email','telefoon','due_date','bsn','polisnummer','consent'];
+  var ORDER=['naam','email','telefoon','due_date','zorgverzekeraar','plaats','polisnummer','bericht','consent'];
+  var CHECKED=['naam','email','telefoon','due_date','polisnummer','consent'];
 
   function setInvalid(input,bad){
     var wrap=input.closest('.field')||input.closest('.consent');
@@ -900,7 +890,6 @@ main:focus{outline:none}
       due_date:f.due_date.value,
       zorgverzekeraar:f.zorgverzekeraar.value.trim(),
       plaats:f.plaats.value.trim(),
-      bsn:cleanBsn(f.bsn.value),
       polisnummer:f.polisnummer.value.replace(/\s/g,''),
       bericht:f.bericht.value.trim(),
       consent:f.consent.checked===true,
