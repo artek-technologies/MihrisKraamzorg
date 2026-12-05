@@ -1,0 +1,9 @@
+{
+  "name": "mihris-kraamzorg",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "test": "node --test"
+  }
+}
