@@ -67,7 +67,6 @@ $message .= "Uitgerekende datum: " . htmlspecialchars($input['due_date']) . "\n\
 $message .= "🏥 Verzekering & Locatie:\n";
 $message .= "Zorgverzekeraar: " . htmlspecialchars($input['zorgverzekeraar'] ?? 'Niet opgegeven') . "\n";
 $message .= "Woonplaats: " . htmlspecialchars($input['plaats'] ?? 'Niet opgegeven') . "\n";
-$message .= "BSN: " . htmlspecialchars($input['bsn'] ?? 'Niet opgegeven') . "\n";
 $message .= "Polisnummer: " . htmlspecialchars($input['polisnummer'] ?? 'Niet opgegeven') . "\n\n";
 
 if (!empty($input['bericht'])) {
