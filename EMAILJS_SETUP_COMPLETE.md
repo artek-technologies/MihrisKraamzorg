@@ -40,7 +40,6 @@ Je formulier gebruikt nu een **3-laags fallback systeem** voor maximale betrouwb
 <p><strong>Uitgerekende datum:</strong> {{due_date}}</p>
 <p><strong>Zorgverzekeraar:</strong> {{zorgverzekeraar}}</p>
 <p><strong>Woonplaats:</strong> {{plaats}}</p>
-<p><strong>Polisnummer:</strong> {{polisnummer}}</p>
 <p><strong>Toelichting:</strong> {{bericht}}</p>
 
 <hr>

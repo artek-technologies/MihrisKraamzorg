@@ -892,12 +892,6 @@ header {
 <span>Woonplaats</span>
 </label>
 </div>
-<div class="row row-2">
-<label class="fl">
-<input name="polisnummer" type="text" placeholder=" ">
-<span>Polisnummer</span>
-</label>
-</div>
 <label class="fl">
 <textarea name="bericht" placeholder=" " rows="3"></textarea>
 <span>Toelichting (geen medische details)</span>
@@ -1228,7 +1222,6 @@ form.addEventListener('submit', async (e) => {
       due_date: get('due_date').value,
       zorgverzekeraar: get('zorgverzekeraar').value || 'Niet opgegeven',
       plaats: get('plaats').value || 'Niet opgegeven',
-      polisnummer: get('polisnummer').value || 'Niet opgegeven',
       bericht: get('bericht').value || 'Geen toelichting opgegeven'
     };
 
@@ -1308,7 +1301,6 @@ Mijn gegevens:
 - Uitgerekende datum: ${get('due_date').value}
 - Zorgverzekeraar: ${get('zorgverzekeraar').value || 'Niet opgegeven'}
 - Woonplaats: ${get('plaats').value || 'Niet opgegeven'}
-- Polisnummer: ${get('polisnummer').value || 'Niet opgegeven'}
 - Toelichting: ${get('bericht').value || 'Geen toelichting opgegeven'}
 
 Met vriendelijke groet,

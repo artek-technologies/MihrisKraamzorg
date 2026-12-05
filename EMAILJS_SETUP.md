@@ -29,7 +29,6 @@ Dit document beschrijft hoe je EmailJS kunt configureren als backup email servic
 <p><strong>Uitgerekende datum:</strong> {{due_date}}</p>
 <p><strong>Zorgverzekeraar:</strong> {{zorgverzekeraar}}</p>
 <p><strong>Woonplaats:</strong> {{plaats}}</p>
-<p><strong>Polisnummer:</strong> {{polisnummer}}</p>
 <p><strong>Toelichting:</strong> {{bericht}}</p>
 
 <p>Deze aanmelding is verzonden via de website.</p>
