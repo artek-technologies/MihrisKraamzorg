@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over mij: beeldopties | Mihri's Kraamzorg</title>
+<style>
+/* ============ Tokens (richting A: zacht en warm) ============ */
+:root{
+  --bg:#fff8f4; --surface:#ffffff; --sand:#fbece5; --blush:#f3d5c9; --peach:#e9b3a2;
+  --clay:#c87461; --action:#9a5444; --action-hover:#7f3f31; --ink:#2f2926; --muted:#5f5651;
+  --line:#e8cfc4; --deep:#4a2a22; --focus:#2f2926;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:72px;
+  --pad:clamp(20px,5vw,40px);
+  --section:clamp(64px,9vw,112px);
+  --r-m:28px;--r-l:44px;
+  --shadow-m:0 14px 40px -12px rgba(122,66,50,.22);
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 var(--s3);text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(1.7rem,3.4vw,2.2rem)}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+p{margin:0 0 var(--s3)}
+.container{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+
+.intro{padding-block:var(--s6) var(--s4)}
+.intro p{color:var(--muted);max-width:62ch;margin:0}
+
+/* ============ Optie-sectie ============ */
+.opt{padding-block:var(--s6) var(--section);position:relative}
+.opt.alt{background:var(--sand)}
+.label{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);margin-bottom:var(--s6);padding-bottom:var(--s3);border-bottom:2px dotted var(--clay)}
+.label .chip{display:inline-flex;align-items:center;font-weight:700;font-size:.9rem;color:#fff;background:var(--action);padding:6px 16px;border-radius:999px}
+.label strong{font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
+.label span.why{flex:1 1 320px;color:var(--muted);font-size:.98rem}
+
+/* ============ Over mij (zelfde raster als richting A) ============ */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s7);align-items:center}
+.about p{color:var(--muted);max-width:58ch}
+.about strong{color:var(--ink)}
+
+/* ============ Stage (gedeeld) ============ */
+.stage{position:relative;width:100%;max-width:480px;aspect-ratio:1/1.05;justify-self:center;container-type:inline-size}
+.panel{border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-m)}
+
+/* ---- 1. Papier-snede ---- */
+.paper{perspective:900px;background:var(--sand)}
+.paper .tilt{position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateY(calc(var(--x,0)*8deg)) rotateX(calc(var(--y,0)*-6deg))}
+.paper .layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  transform:translate3d(calc(var(--x,0)*var(--z)*-16px),calc(var(--y,0)*var(--z)*-10px),calc(var(--z)*34px));
+  filter:drop-shadow(0 calc(2px + var(--z)*5px) calc(3px + var(--z)*6px) rgba(74,42,34,calc(.12 + var(--z)*.1)))}
+.paper .edge{stroke:rgba(255,255,255,.45);stroke-width:1.4}
+
+/* ---- 2. Baby-mobiel ---- */
+.mobile{background:radial-gradient(120% 80% at 50% 0%,#fdeee6 0%,#f3d5c9 100%);
+  background-image:
+    radial-gradient(circle at 12% 88%,rgba(255,248,244,.9) 0 3px,transparent 4px),
+    radial-gradient(circle at 30% 94%,rgba(200,116,97,.35) 0 2px,transparent 3px),
+    radial-gradient(circle at 78% 90%,rgba(255,248,244,.9) 0 2.5px,transparent 3.5px),
+    radial-gradient(circle at 92% 80%,rgba(200,116,97,.3) 0 2px,transparent 3px),
+    radial-gradient(120% 80% at 50% 0%,#fdeee6 0%,#f3d5c9 100%);
+  perspective:700px}
+.m-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0;
+  transform:rotateY(calc(var(--x,0)*10deg)) rotateX(calc(var(--y,0)*-5deg))}
+.hang{position:absolute;left:0;top:0;width:100%;height:9cqw;overflow:visible}
+.hang path{fill:none;stroke:rgba(95,50,38,.7);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.rod{position:absolute;top:8cqw;left:8%;right:8%;height:2.6cqw;border-radius:99px;
+  background:linear-gradient(#b86a57,#8a4838);box-shadow:0 8px 14px -6px rgba(74,42,34,.45)}
+.pend{position:absolute;top:calc(8cqw + 1.6cqw);left:var(--l);width:0;height:0;transform-origin:50% 0;
+  filter:drop-shadow(1.8cqw 2.6cqw 2cqw rgba(74,42,34,.20)) drop-shadow(0 .3cqw .4cqw rgba(74,42,34,.18));
+  animation:sway var(--d) ease-in-out var(--dl) infinite alternate}
+.pend .string{position:absolute;left:-.4cqw;top:0;width:.8cqw;height:var(--len);border-radius:2px;background:rgba(95,50,38,.7)}
+.pend .body{position:absolute;top:calc(var(--len) - .6cqw);left:calc(var(--w)/-2);width:var(--w);height:var(--w);
+  transform-style:preserve-3d;animation:spin var(--d2) ease-in-out var(--dl) infinite alternate}
+.pend .face{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pend .f1{transform:translateZ(-1.4cqw);color:var(--e)}
+.pend .f2{transform:translateZ(-.7cqw);color:var(--e)}
+.pend .f3{color:var(--c)}
+@keyframes sway{from{transform:rotate(calc(var(--a)*-1))}to{transform:rotate(var(--a))}}
+@keyframes spin{from{transform:rotateY(-30deg)}to{transform:rotateY(30deg)}}
+
+/* ---- 3. Zachte 3D-vormen ---- */
+.clay{background:radial-gradient(110% 90% at 30% 10%,#fdeee6 0%,#f3d5c9 100%)}
+.clay svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ============ Reveal en rust ============ */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.stage.paused .pend,.stage.paused .pend .body{animation-play-state:paused}
+
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:var(--s6)}
+  .stage{max-width:380px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .paper .tilt,.m-tilt{transform:none}
+  .paper .layer{transform:translate3d(0,0,calc(var(--z)*34px))}
+}
+</style>
+</head>
+<body>
+<header class="intro">
+  <div class="container">
+    <h1>Over mij: drie beelden in plaats van een foto</h1>
+    <p>Elke optie toont dezelfde tekst met een ander beeld. Beweeg je muis over de sectie om te kijken; op een telefoon beweegt het beeld vanzelf rustig mee.</p>
+  </div>
+</header>
+
+<main>
+<!-- ======================= OPTIE A ======================= -->
+<section class="opt" id="optie-a" aria-labelledby="h-a">
+  <div class="container">
+    <p class="label"><span class="chip">Optie A</span><strong>Papier-snede</strong><span class="why">Voelt handgemaakt en persoonlijk, als een bewaard knipsel: de lagen reageren op je muis en geven diepte zonder dat er een gezicht nodig is.</span></p>
+    <div class="about about-grid">
+      <div class="stage panel paper reveal" data-visual="paper" role="img" aria-label="Papieren illustratie van een moeder met haar baby onder een maan en wolken">
+        <div class="tilt" aria-hidden="true">
+          <!-- laag 1: achtergrondvorm -->
+          <svg class="layer" style="--z:.05" viewBox="0 0 400 420"><path class="edge" d="M200 14c76 0 156 44 176 120s-8 156-64 212-150 74-218 34S12 280 26 190 124 14 200 14Z" fill="#f3d5c9"/></svg>
+          <!-- laag 2: binnenvorm met maan en sterren -->
+          <svg class="layer" style="--z:.2" viewBox="0 0 400 420">
+            <path class="edge" d="M200 46c62 0 126 36 142 96s-4 122-52 166-124 52-168 18S50 250 62 180 138 46 200 46Z" fill="#e9b3a2"/>
+            <path class="edge" d="M268 62a40 40 0 1 0 34 60a31 31 0 1 1-34-60Z" fill="#fff8f4"/>
+            <path d="M120 96l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#fff8f4"/>
+            <path d="M330 190l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff8f4"/>
+            <circle cx="92" cy="170" r="4" fill="#c87461"/>
+          </svg>
+          <!-- laag 3: verre wolk -->
+          <svg class="layer" style="--z:.38" viewBox="0 0 400 420"><g class="edge" fill="#fbece5"><rect x="64" y="166" width="124" height="30" rx="15"/><circle cx="102" cy="162" r="24"/><circle cx="144" cy="152" r="30"/></g></svg>
+          <!-- laag 4: heuvel -->
+          <svg class="layer" style="--z:.52" viewBox="0 0 400 420"><path class="edge" d="M18 330C80 292 150 300 214 322s120 6 168-22c4 40-20 92-70 112H80C40 400 18 366 18 330Z" fill="#c87461"/></svg>
+          <!-- laag 5: nabije wolk -->
+          <svg class="layer" style="--z:.7" viewBox="0 0 400 420"><g class="edge" fill="#fff8f4"><rect x="268" y="252" width="104" height="26" rx="13"/><circle cx="298" cy="250" r="20"/><circle cx="334" cy="242" r="25"/></g></svg>
+          <!-- laag 6: moeder met baby -->
+          <svg class="layer" style="--z:.95" viewBox="0 0 400 420">
+            <path class="edge" d="M118 380c0-84 30-146 74-146s74 62 74 146Z" fill="#fff8f4"/>
+            <circle class="edge" cx="192" cy="190" r="34" fill="#fff8f4"/>
+            <path d="M158 188a34 34 0 0 1 68 0c-10-14-26-20-34-20s-24 6-34 20Z" fill="#4a2a22"/>
+            <circle cx="192" cy="150" r="16" fill="#4a2a22"/>
+            <ellipse class="edge" cx="204" cy="318" rx="52" ry="24" transform="rotate(-18 204 318)" fill="#c87461"/>
+            <circle class="edge" cx="248" cy="298" r="17" fill="#f3d5c9"/>
+            <path d="M140 296c8 46 62 66 116 34" fill="none" stroke="#9a5444" stroke-width="15" stroke-linecap="round"/>
+          </svg>
+          <!-- laag 7: voorste heuvel -->
+          <svg class="layer" style="--z:1.2" viewBox="0 0 400 420"><path class="edge" d="M0 392C86 360 168 380 246 398s112 4 154-14V440H0Z" fill="#9a5444"/><path d="M322 400c0-10 12-12 12-4 0-8 12-6 12 4 0 8-12 14-12 14s-12-6-12-14Z" fill="#fff8f4"/></svg>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <h2 id="h-a">Over mij</h2>
+        <p>Mijn naam is <strong>Mihri</strong> en ik ben trotse eigenaresse van Mihri’s Kraamzorg. Met liefde en toewijding begeleid ik gezinnen in één van de meest bijzondere periodes van hun leven: de eerste dagen na de geboorte van hun kindje.</p>
+        <p>Ik werk met warmte, rust en aandacht, zodat jij je volledig kunt richten op het herstel en het genieten van je baby. Bij mij krijg je geen standaard zorg, maar <strong>échte aandacht</strong>, afgestemd op jouw wensen en behoeften.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OPTIE B ======================= -->
+<section class="opt alt" id="optie-b" aria-labelledby="h-b">
+  <div class="container">
+    <p class="label"><span class="chip">Optie B</span><strong>Baby-mobiel</strong><span class="why">Roept meteen de kraamkamer op: een wiegmobiel met maan, ster, wolk en hart die zacht zwaait, het meest speelse en geruststellende van de drie.</span></p>
+    <div class="about about-grid">
+      <div class="stage panel mobile reveal" data-visual="mobile" role="img" aria-label="Een babymobiel met een maan, ster, wolk en hart die zacht heen en weer zwaaien">
+        <div class="m-tilt" aria-hidden="true">
+          <svg class="hang" viewBox="0 0 100 9" preserveAspectRatio="none"><path d="M50 0L8 8M50 0L92 8"/></svg>
+          <div class="rod"></div>
+
+          <div class="pend" style="--l:15%;--len:30cqw;--w:24cqw;--a:4.5deg;--d:5.6s;--d2:7.4s;--dl:-1.2s;--c:#fffdfb;--e:#e6c3b6">
+            <span class="string"></span>
+            <div class="body">
+              <svg class="face f1" viewBox="0 0 100 100"><use href="#s-moon"/></svg><svg class="face f2" viewBox="0 0 100 100"><use href="#s-moon"/></svg><svg class="face f3" viewBox="0 0 100 100"><use href="#s-moon"/></svg>
+            </div>
+          </div>
+          <div class="pend" style="--l:38%;--len:56cqw;--w:19cqw;--a:5.5deg;--d:6.4s;--d2:5.2s;--dl:-3s;--c:#e9b3a2;--e:#b86a57">
+            <span class="string"></span>
+            <div class="body">
+              <svg class="face f1" viewBox="0 0 100 100"><use href="#s-star"/></svg><svg class="face f2" viewBox="0 0 100 100"><use href="#s-star"/></svg><svg class="face f3" viewBox="0 0 100 100"><use href="#s-star"/></svg>
+            </div>
+          </div>
+          <div class="pend" style="--l:63%;--len:20cqw;--w:28cqw;--a:3.5deg;--d:7.2s;--d2:8.6s;--dl:-.4s;--c:#fff8f4;--e:#dcb3a4">
+            <span class="string"></span>
+            <div class="body">
+              <svg class="face f1" viewBox="0 0 100 100"><use href="#s-cloud"/></svg><svg class="face f2" viewBox="0 0 100 100"><use href="#s-cloud"/></svg><svg class="face f3" viewBox="0 0 100 100"><use href="#s-cloud"/></svg>
+            </div>
+          </div>
+          <div class="pend" style="--l:86%;--len:42cqw;--w:19cqw;--a:5deg;--d:5.9s;--d2:6.6s;--dl:-2.2s;--c:#c87461;--e:#8a4636">
+            <span class="string"></span>
+            <div class="body">
+              <svg class="face f1" viewBox="0 0 100 100"><use href="#s-heart"/></svg><svg class="face f2" viewBox="0 0 100 100"><use href="#s-heart"/></svg><svg class="face f3" viewBox="0 0 100 100"><use href="#s-heart"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <h2 id="h-b">Over mij</h2>
+        <p>Mijn naam is <strong>Mihri</strong> en ik ben trotse eigenaresse van Mihri’s Kraamzorg. Met liefde en toewijding begeleid ik gezinnen in één van de meest bijzondere periodes van hun leven: de eerste dagen na de geboorte van hun kindje.</p>
+        <p>Ik werk met warmte, rust en aandacht, zodat jij je volledig kunt richten op het herstel en het genieten van je baby. Bij mij krijg je geen standaard zorg, maar <strong>échte aandacht</strong>, afgestemd op jouw wensen en behoeften.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OPTIE C ======================= -->
+<section class="opt" id="optie-c" aria-labelledby="h-c">
+  <div class="container">
+    <p class="label"><span class="chip">Optie C</span><strong>Zachte 3D-vormen</strong><span class="why">Modern en aaibaar: opgeblazen klei-vormen die rustig om elkaar bewegen, de meest eigentijdse en minst letterlijke keuze.</span></p>
+    <div class="about about-grid">
+      <div class="stage panel clay reveal" data-visual="clay" role="img" aria-label="Zachte, opgeblazen vormen in warme kleuren: een bol, een ring, een hart en een boon">
+        <svg viewBox="0 0 400 420" aria-hidden="true">
+          <defs>
+            <radialGradient id="gClay" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#f4bfae"/><stop offset=".5" stop-color="#c87461"/><stop offset="1" stop-color="#8a4636"/></radialGradient>
+            <radialGradient id="gCream" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fbece5"/><stop offset="1" stop-color="#dfb2a1"/></radialGradient>
+            <radialGradient id="gBlush" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fde8df"/><stop offset=".5" stop-color="#e9b3a2"/><stop offset="1" stop-color="#b87565"/></radialGradient>
+            <radialGradient id="gDeep" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#cf8d7b"/><stop offset=".5" stop-color="#9a5444"/><stop offset="1" stop-color="#5a2e24"/></radialGradient>
+            <radialGradient id="gBounce" cx=".5" cy="1.02" r=".62"><stop offset="0" stop-color="#ffd2bd" stop-opacity=".55"/><stop offset="1" stop-color="#ffd2bd" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gHi"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gSh"><stop offset="0" stop-color="#4a2a22" stop-opacity=".30"/><stop offset="1" stop-color="#4a2a22" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- vloerschaduwen -->
+          <g id="shadows">
+            <ellipse cx="200" cy="392" rx="100" ry="13" fill="url(#gSh)"/>
+            <ellipse cx="96" cy="392" rx="62" ry="9" fill="url(#gSh)"/>
+            <ellipse cx="315" cy="392" rx="60" ry="9" fill="url(#gSh)"/>
+            <ellipse cx="318" cy="392" rx="76" ry="9" fill="url(#gSh)" opacity=".7"/>
+            <ellipse cx="88" cy="392" rx="40" ry="7" fill="url(#gSh)" opacity=".8"/>
+          </g>
+          <!-- grote bol -->
+          <g class="shape" data-x="200" data-y="232" data-ax="9" data-ay="7" data-sp=".0006" data-ph="0" data-dp=".5" data-rr="0" transform="translate(200 232)">
+            <circle r="92" fill="url(#gClay)"/><circle r="92" fill="url(#gBounce)"/>
+            <ellipse class="hl" cx="-34" cy="-48" rx="34" ry="19" transform="rotate(-35 -34 -48)" fill="url(#gHi)"/>
+          </g>
+          <!-- ring -->
+          <g class="shape" data-x="96" data-y="112" data-ax="12" data-ay="9" data-sp=".0008" data-ph="1.6" data-dp="1" data-rr="10" transform="translate(96 112)">
+            <path fill-rule="evenodd" fill="url(#gBlush)" d="M-58 0a58 58 0 1 0 116 0a58 58 0 1 0-116 0ZM-22 0a22 22 0 1 1 44 0a22 22 0 1 1-44 0Z"/>
+            <circle r="22" fill="none" stroke="#7a3f30" stroke-opacity=".22" stroke-width="5"/>
+            <ellipse class="hl" cx="-30" cy="-34" rx="22" ry="10" transform="rotate(-40 -30 -34)" fill="url(#gHi)"/>
+          </g>
+          <!-- hart -->
+          <g class="shape" data-x="315" data-y="108" data-ax="10" data-ay="12" data-sp=".0007" data-ph="3.1" data-dp="1.2" data-rr="9" transform="translate(315 108)">
+            <path d="M0 48C-62 10-50-42-24-42-9-42 0-31 0-22 0-31 9-42 24-42 50-42 62 10 0 48Z" fill="url(#gCream)"/>
+            <path d="M0 48C-62 10-50-42-24-42-9-42 0-31 0-22 0-31 9-42 24-42 50-42 62 10 0 48Z" fill="url(#gBounce)"/>
+            <ellipse class="hl" cx="-26" cy="-22" rx="17" ry="9" transform="rotate(-30 -26 -22)" fill="url(#gHi)"/>
+          </g>
+          <!-- boon -->
+          <g class="shape" data-x="318" data-y="318" data-ax="8" data-ay="10" data-sp=".0006" data-ph="4.4" data-dp=".8" data-rr="8" transform="translate(318 318) rotate(-28)">
+            <rect x="-72" y="-30" width="144" height="60" rx="30" fill="url(#gDeep)"/><rect x="-72" y="-30" width="144" height="60" rx="30" fill="url(#gBounce)"/>
+            <ellipse class="hl" cx="-34" cy="-14" rx="26" ry="8" fill="url(#gHi)"/>
+          </g>
+          <!-- kleine bollen -->
+          <g class="shape" data-x="88" data-y="318" data-ax="10" data-ay="8" data-sp=".0009" data-ph="2.2" data-dp="1.4" data-rr="0" transform="translate(88 318)">
+            <circle r="36" fill="url(#gCream)"/><circle r="36" fill="url(#gBounce)"/>
+            <ellipse class="hl" cx="-13" cy="-18" rx="13" ry="7" transform="rotate(-35 -13 -18)" fill="url(#gHi)"/>
+          </g>
+          <g class="shape" data-x="352" data-y="212" data-ax="6" data-ay="9" data-sp=".001" data-ph="5.2" data-dp="1.6" data-rr="0" transform="translate(352 212)">
+            <circle r="17" fill="url(#gClay)"/><ellipse class="hl" cx="-6" cy="-8" rx="6" ry="3.5" transform="rotate(-35 -6 -8)" fill="url(#gHi)"/>
+          </g>
+          <g class="shape" data-x="50" data-y="210" data-ax="6" data-ay="8" data-sp=".0011" data-ph=".7" data-dp="1.6" data-rr="0" transform="translate(50 210)">
+            <circle r="13" fill="url(#gBlush)"/><ellipse class="hl" cx="-4" cy="-6" rx="5" ry="3" transform="rotate(-35 -4 -6)" fill="url(#gHi)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <h2 id="h-c">Over mij</h2>
+        <p>Mijn naam is <strong>Mihri</strong> en ik ben trotse eigenaresse van Mihri’s Kraamzorg. Met liefde en toewijding begeleid ik gezinnen in één van de meest bijzondere periodes van hun leven: de eerste dagen na de geboorte van hun kindje.</p>
+        <p>Ik werk met warmte, rust en aandacht, zodat jij je volledig kunt richten op het herstel en het genieten van je baby. Bij mij krijg je geen standaard zorg, maar <strong>échte aandacht</strong>, afgestemd op jouw wensen en behoeften.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- symbolen voor de mobiel -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="s-moon" viewBox="0 0 100 100"><path d="M55.79 10.42A40 40 0 1 0 86.67 66A32 32 0 1 1 55.79 10.42Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol>
+    <symbol id="s-star" viewBox="0 0 100 100"><path d="M50 8L61.8 33.8 89 36.4 69 56.2 75 83 50 69 25 83 31 56.2 11 36.4 38.2 33.8Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></symbol>
+    <symbol id="s-heart" viewBox="0 0 100 100"><path d="M50 88S10 64 10 36a20 20 0 0 1 40-6 20 20 0 0 1 40 6c0 28-40 52-40 52Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+    <symbol id="s-cloud" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="30" cy="58" r="16"/><circle cx="52" cy="44" r="22"/><circle cx="72" cy="58" r="16"/><rect x="30" y="52" width="42" height="22"/></g></symbol>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  var fine=matchMedia('(hover:hover) and (pointer:fine)');
+
+  /* Reveal bij scrollen */
+  var rev=document.querySelectorAll('.reveal');
+  if(reduce.matches||!('IntersectionObserver' in window)){
+    rev.forEach(function(e){e.classList.add('in')});
+  }else{
+    var ro=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}});
+    },{threshold:.12});
+    rev.forEach(function(e){ro.observe(e)});
+  }
+
+  /* Gedeelde aandrijving: loopt alleen als het beeld zichtbaar is en iets beweegt */
+  function drive(stage,onFrame,always){
+    var s={x:0,y:0,tx:0,ty:0,vis:false,raf:0,inside:false};
+    var area=stage.closest('section')||stage;
+    function tick(t){
+      s.raf=0;
+      if(reduce.matches||!s.vis)return;
+      var auto=!fine.matches;
+      if(auto){s.tx=Math.sin(t/2600)*.7;s.ty=Math.cos(t/3300)*.5}
+      s.x+=(s.tx-s.x)*.08;s.y+=(s.ty-s.y)*.08;
+      onFrame(s,t);
+      if(auto||always||s.inside||Math.abs(s.tx-s.x)>.002||Math.abs(s.ty-s.y)>.002)s.raf=requestAnimationFrame(tick);
+    }
+    function wake(){if(!s.raf&&s.vis&&!reduce.matches)s.raf=requestAnimationFrame(tick)}
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        s.vis=es[0].isIntersecting;
+        stage.classList.toggle('paused',!s.vis);
+        if(s.vis)wake();
+      },{rootMargin:'60px'}).observe(stage);
+    }
+    area.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch'||reduce.matches)return;
+      var r=area.getBoundingClientRect();
+      s.tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
+      s.ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
+      s.inside=true;wake();
+    });
+    area.addEventListener('pointerleave',function(){s.tx=0;s.ty=0;s.inside=false;wake()});
+    reduce.addEventListener&&reduce.addEventListener('change',function(){
+      if(reduce.matches){s.x=s.y=0;onFrame(s,0)}else wake();
+    });
+  }
+
+  function setXY(stage){
+    return function(s){stage.style.setProperty('--x',s.x.toFixed(3));stage.style.setProperty('--y',s.y.toFixed(3))};
+  }
+
+  var paper=document.querySelector('[data-visual="paper"]');
+  var mobile=document.querySelector('[data-visual="mobile"]');
+  var clay=document.querySelector('[data-visual="clay"]');
+  if(paper)drive(paper,setXY(paper));
+  if(mobile)drive(mobile,setXY(mobile));
+
+  /* Klei-vormen: bewegen om elkaar heen en draaien licht mee met de muis */
+  if(clay){
+    var shapes=[].map.call(clay.querySelectorAll('.shape'),function(g){
+      var d=g.dataset;
+      var m=/rotate\((-?[\d.]+)\)/.exec(g.getAttribute('transform'));
+      return{g:g,hl:g.querySelector('.hl'),x:+d.x,y:+d.y,ax:+d.ax,ay:+d.ay,sp:+d.sp,ph:+d.ph,dp:+d.dp,rr:+d.rr,base:m?+m[1]:0};
+    });
+    drive(clay,function(s,t){
+      for(var i=0;i<shapes.length;i++){
+        var o=shapes[i];
+        var dx=Math.cos(t*o.sp+o.ph)*o.ax+s.x*o.dp*14;
+        var dy=Math.sin(t*o.sp*1.3+o.ph)*o.ay+s.y*o.dp*10;
+        var r=o.base+Math.sin(t*o.sp*.8+o.ph)*o.rr+s.x*o.dp*8;
+        o.g.setAttribute('transform','translate('+(o.x+dx).toFixed(2)+' '+(o.y+dy).toFixed(2)+') rotate('+r.toFixed(2)+')');
+        if(o.hl)o.hl.style.transform='translate('+(-s.x*4).toFixed(2)+'px,'+(-s.y*3).toFixed(2)+'px)';
+      }
+    },true);
+  }
+})();
+</script>
+</body>
+</html>

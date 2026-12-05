@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihri's Kraamzorg | Persoonlijke kraamzorg aan huis</title>
+<meta name="description" content="Zorg met liefde, aandacht en vertrouwen voor jou en je baby. Persoonlijke kraamzorg aan huis.">
+<meta name="theme-color" content="#FBF5EE">
+<style>
+/* ============ Tokens ============ */
+:root{
+  /* kleur (contrast gemeten, zie verslag) */
+  --cream:#FBF5EE; --cream-2:#F3E8DC; --paper:#FFFDF9;
+  --navy:#1B2540; --navy-2:#26325A; --navy-deep:#141C33;
+  --rose-soft:#F0D5D0; --rose:#E3A8A3; --rose-deep:#8E4B4F;
+  --ink:#1B2540; --ink-muted:#4A5068;
+  --on-navy:#FBF5EE; --on-navy-muted:#C9CCDB; --rose-on-navy:#E8B4AE;
+  --line:#D9C9BA; --field-line:#6E7389;
+  --err:#A33A3A; --ok:#1F6B4A;
+  --focus:#1B2540;
+  /* type */
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* spacing 4/8 */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:72px; --s7:96px; --s8:120px;
+  --gutter:clamp(20px,5vw,64px);
+  --wrap:1240px;
+  /* vorm, schaduw */
+  --r-s:12px; --r-m:20px; --r-l:32px;
+  --shadow-card:0 1px 0 rgba(27,37,64,.04),0 24px 48px -24px rgba(27,37,64,.28);
+  /* beweging: één taal */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-fast:160ms; --t-med:320ms; --t-slow:800ms;
+  --nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+em{font-style:italic}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.dark{--focus:#E8B4AE}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--s2);top:-80px;background:var(--navy);color:var(--on-navy);padding:12px 20px;border-radius:var(--r-s);z-index:200;transition:top var(--t-fast) var(--ease)}
+.skip:focus{top:var(--s2)}
+
+/* ============ Typografie ============ */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 .8125rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep);margin:0 0 var(--s3)}
+.eyebrow::before{content:"";width:40px;height:1px;background:currentColor}
+.dark .eyebrow{color:var(--rose-on-navy)}
+.display{font-size:clamp(2.65rem,9.6vw,6.25rem);letter-spacing:-.025em;line-height:1}
+.h2{font-size:clamp(2.25rem,6vw,4.25rem);letter-spacing:-.02em}
+.h2 em,.display em{color:var(--rose-deep)}
+.dark .h2 em{color:var(--rose-on-navy)}
+.lead{font-size:clamp(1.125rem,2.2vw,1.375rem);line-height:1.55;color:var(--ink-muted);max-width:34em}
+.serif-lead{font-family:var(--serif);font-size:clamp(1.375rem,2.8vw,1.875rem);line-height:1.4;color:var(--ink)}
+
+/* ============ Knoppen ============ */
+.btn{--bg:var(--navy);--fg:var(--on-navy);display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;border-radius:999px;border:2px solid var(--bg);background:var(--bg);color:var(--fg);font:600 1rem/1 var(--sans);text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform var(--t-med) var(--ease),background-color var(--t-fast),color var(--t-fast),box-shadow var(--t-med) var(--ease)}
+.btn svg{width:20px;height:20px;flex:none;transition:transform var(--t-med) var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(27,37,64,.5)}
+.btn:hover svg.arr{transform:translateX(4px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.rose{--bg:var(--rose);--fg:var(--navy)}
+.btn.rose:hover{--bg:#EBB9B4}
+.btn.ghost{--bg:transparent;--fg:var(--navy);border-color:var(--navy)}
+.btn.ghost:hover{--bg:var(--navy);--fg:var(--on-navy)}
+.dark .btn.ghost{--fg:var(--on-navy);border-color:var(--on-navy)}
+.dark .btn.ghost:hover{--bg:var(--on-navy);--fg:var(--navy)}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none;box-shadow:none}
+
+/* ============ Header ============ */
+header.site{position:sticky;top:0;z-index:100;background:rgba(251,245,238,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color var(--t-med)}
+header.site.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:var(--s3)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 .8125rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.mark{width:44px;height:44px;border-radius:50% 50% 50% 8px;background:var(--navy);color:var(--rose-on-navy);display:grid;place-items:center;font:italic 400 1.5rem/1 var(--serif);letter-spacing:0;transition:border-radius var(--t-med) var(--ease),transform var(--t-med) var(--ease)}
+.brand:hover .mark{border-radius:50%;transform:rotate(-8deg)}
+.menu{display:flex;align-items:center;gap:var(--s4)}
+.menu a:not(.btn){text-decoration:none;font-weight:500;padding:12px 2px;position:relative}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--rose-deep);transform:scaleX(0);transform-origin:left;transition:transform var(--t-med) var(--ease)}
+.menu a:not(.btn):hover::after,.menu a[aria-current="true"]::after{transform:scaleX(1)}
+.menu .btn{min-height:44px;padding:0 22px}
+.menu-toggle{display:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);font:600 .9375rem/1 var(--sans);cursor:pointer;align-items:center;gap:10px}
+.menu-toggle svg{width:20px;height:20px}
+
+/* ============ Hero ============ */
+.hero{position:relative;padding:var(--s5) 0 var(--s7);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:var(--s5);align-items:start}
+.hero .pill{display:inline-block;padding:8px 18px;border-radius:999px;background:var(--rose-soft);color:var(--navy);font:600 .875rem/1.2 var(--sans);margin-bottom:var(--s3)}
+.hero h1{margin-bottom:var(--s3)}
+.hero .lead{margin-bottom:var(--s2)}
+.hero .lead+.lead{margin-bottom:var(--s4)}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.ph{position:relative;overflow:hidden;background:var(--rose-soft)}
+.ph svg{width:100%;height:100%}
+.ph-tag{position:absolute;left:16px;bottom:16px;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,.92);color:var(--ink-muted);font:600 .75rem/1.2 var(--sans);letter-spacing:.04em}
+.hero-img{margin-top:var(--s5);aspect-ratio:16/10;border-radius:200px 28px 28px 28px;position:relative}
+.hero-img .ph{position:absolute;inset:0;border-radius:inherit}
+.hero-img .ph svg{transform:translate3d(0,var(--py,0px),0) scale(1.08)}
+.seal{position:absolute;right:-8px;top:-44px;width:132px;height:132px;z-index:2;filter:drop-shadow(0 12px 18px rgba(27,37,64,.18))}
+.seal .ring{transform-origin:50% 50%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.signup-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(24px,4vw,40px);box-shadow:10px 10px 0 var(--rose),var(--shadow-card)}
+.signup-card::before{content:"";position:absolute;left:clamp(24px,4vw,40px);top:-12px;width:72px;height:24px;background:var(--navy);border-radius:999px}
+.signup-card h2{font-size:clamp(2rem,4vw,2.75rem);margin:var(--s2) 0 var(--s1)}
+.note{color:var(--ink-muted);font-size:.9375rem;margin:0 0 var(--s3)}
+
+/* ============ Formulier ============ */
+.row{display:grid;grid-template-columns:1fr;gap:0 var(--s2)}
+.field{display:block;margin-bottom:var(--s2)}
+.field>.lbl{display:block;font:600 .9375rem/1.3 var(--sans);margin-bottom:6px}
+.req{color:var(--rose-deep)}
+.field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=date],.field textarea{width:100%;min-height:50px;padding:12px 14px;font:400 1rem/1.4 var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--field-line);border-radius:var(--r-s);transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+.field textarea{resize:vertical;min-height:96px}
+.field input:hover,.field textarea:hover{border-color:var(--navy)}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--navy)}
+.field.invalid input,.field.invalid textarea{border-color:var(--err);border-width:2px}
+.err{display:none;margin-top:6px;color:var(--err);font:600 .875rem/1.4 var(--sans)}
+.err svg{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.field.invalid .err,.consent.invalid .err{display:block}
+.consent{display:block;margin:var(--s1) 0 var(--s3)}
+.consent label{display:flex;gap:12px;align-items:flex-start;font-size:.9375rem;line-height:1.5;color:var(--ink-muted);cursor:pointer}
+.consent input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--navy);cursor:pointer}
+.msg{display:none;margin:0 0 var(--s2);padding:14px 16px;border-radius:var(--r-s);font:600 .9375rem/1.45 var(--sans)}
+.msg.error{display:block;background:#FBE9E7;color:#7A2323;border:1.5px solid var(--err)}
+.msg.success{display:block;background:#E6F2EB;color:#154D35;border:1.5px solid var(--ok)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.signup-card .btn{width:100%}
+
+/* ============ Secties algemeen ============ */
+section{position:relative}
+.sec{padding:var(--s7) 0}
+.sec-head{display:grid;gap:var(--s3);margin-bottom:var(--s6)}
+
+/* Over mij */
+.about-grid{display:grid;grid-template-columns:1fr;gap:var(--s5);align-items:start}
+.about-img{position:relative;aspect-ratio:4/5;max-width:520px;width:100%}
+.about-img .ph{position:absolute;inset:0;border-radius:50% 50% 24px 24px / 38% 38% 24px 24px}
+.about-img .blob{position:absolute;right:-24px;bottom:-24px;width:44%;aspect-ratio:1;border-radius:50%;background:var(--navy);z-index:-1}
+.about-text p{max-width:36em}
+.about-text strong{font-weight:700;color:var(--rose-deep)}
+
+/* Diensten */
+.diensten{background:var(--cream-2)}
+.d-grid{display:grid;grid-template-columns:1fr;gap:var(--s3)}
+.d-card{position:relative;border-radius:var(--r-l);padding:clamp(28px,3.5vw,44px);background:var(--paper);overflow:hidden;transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
+.d-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-card)}
+.d-card .no{font:italic 400 3.5rem/1 var(--serif);color:var(--rose-deep);display:block;margin-bottom:var(--s3)}
+.d-card h3{font-size:clamp(1.625rem,2.6vw,2.125rem);margin-bottom:var(--s1)}
+.d-card .note{color:inherit;opacity:1;font-size:1rem;margin-bottom:var(--s3);color:var(--ink-muted)}
+.d-card ul{list-style:none;margin:0;padding:0;border-top:1px solid currentColor}
+.d-card li{padding:12px 0 12px 28px;border-bottom:1px solid rgba(27,37,64,.18);position:relative}
+.d-card li::before{content:"";position:absolute;left:0;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50% 50% 50% 2px;background:var(--rose)}
+.d-card.c1{background:var(--rose-soft)}
+.d-card.c1 .note{color:var(--navy)}
+.d-card.c1 .no{color:var(--rose-deep)}
+.d-card.c1 li::before{background:var(--rose-deep)}
+.d-card.c2{background:var(--navy);color:var(--on-navy)}
+.d-card.c2 .no{color:var(--rose-on-navy)}
+.d-card.c2 .note{color:var(--on-navy-muted)}
+.d-card.c2 li{border-color:rgba(251,245,238,.24)}
+.d-card.c4{background:var(--rose);color:var(--navy)}
+.d-card.c4 .no{color:var(--navy)}
+.d-card.c4 .note{color:var(--navy)}
+.d-card.c4 li::before{background:var(--navy)}
+.d-card.c4 li{border-color:rgba(27,37,64,.3)}
+
+/* Certificeringen */
+.certs{padding:var(--s6) 0;border-block:1px solid var(--line)}
+.certs-in{display:grid;gap:var(--s4);align-items:center}
+.certs h2{font-size:clamp(1.75rem,3.5vw,2.5rem)}
+.seals{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.seal-item{margin:0;text-align:center}
+.seal-item svg{width:100%;max-width:132px;margin:0 auto var(--s1);transition:transform var(--t-med) var(--ease)}
+.seal-item:hover svg{transform:rotate(-6deg) scale(1.04)}
+.seal-item figcaption{font:600 .9375rem/1.35 var(--sans);color:var(--ink)}
+
+/* Hoe werkt het */
+.how-grid{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start}
+.steps{list-style:none;margin:0;padding:0;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:35px;top:36px;bottom:36px;width:2px;background:var(--line)}
+.steps .line{position:absolute;left:35px;top:36px;width:2px;height:calc(100% - 72px);background:var(--rose-deep);transform-origin:top;transform:scaleY(var(--p,0))}
+.step{position:relative;display:grid;grid-template-columns:72px 1fr;gap:var(--s3);padding-bottom:var(--s5)}
+.step:last-child{padding-bottom:0}
+.step .n{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;background:var(--cream);border:2px solid var(--navy);display:grid;place-items:center;font:italic 400 2rem/1 var(--serif);color:var(--navy);transition:background-color var(--t-med),color var(--t-med)}
+.step.in .n{background:var(--navy);color:var(--rose-on-navy)}
+.step h3{font-size:clamp(1.625rem,3vw,2.125rem);margin:12px 0 8px}
+.step p{margin:0;color:var(--ink-muted);max-width:30em}
+.call-card{background:var(--navy);color:var(--on-navy);border-radius:var(--r-l);padding:clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.call-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--navy-2)}
+.call-card>*{position:relative;z-index:1}
+.call-card h3{font-size:clamp(1.75rem,3.2vw,2.5rem);margin-bottom:var(--s2)}
+.call-card p{color:var(--on-navy-muted)}
+.call-item{display:flex;gap:16px;align-items:flex-start;padding:var(--s2) 0;border-top:1px solid rgba(251,245,238,.22)}
+.call-item svg{width:28px;height:28px;flex:none;color:var(--rose-on-navy);margin-top:2px}
+.call-item strong{display:block;font-weight:600;color:var(--on-navy);font-size:.9375rem}
+.call-item a{color:var(--on-navy);font:400 1.25rem/1.4 var(--serif);text-decoration:underline;text-decoration-color:var(--rose-on-navy);text-underline-offset:5px;overflow-wrap:anywhere}
+.call-item a:hover{color:var(--rose-on-navy)}
+.call-item span.t{color:var(--on-navy);font-size:1rem}
+.call-item a.inline{font:600 1rem/1.4 var(--sans)}
+
+/* Ervaringen */
+.quotes{background:var(--navy);color:var(--on-navy);overflow:hidden}
+.quotes .bg{position:absolute;inset:0;pointer-events:none}
+.quotes .bg svg{width:100%;height:100%}
+.quotes .wrap{position:relative;z-index:1}
+.q-head{margin-bottom:var(--s5)}
+.q-big{margin:0 0 var(--s6);max-width:17em}
+.q-big .qm{width:clamp(64px,10vw,120px);height:auto;color:var(--rose);margin-bottom:var(--s2)}
+.q-big blockquote{margin:0;font-family:var(--serif);font-size:clamp(2.125rem,6.2vw,4.75rem);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.q-big figcaption,.q-small figcaption{margin-top:var(--s3);font:600 .875rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rose-on-navy);display:flex;align-items:center;gap:12px}
+.q-big figcaption::before,.q-small figcaption::before{content:"";width:32px;height:1px;background:currentColor}
+.q-row{display:grid;grid-template-columns:1fr;gap:var(--s4)}
+.q-small{margin:0;padding-top:var(--s3);border-top:1px solid rgba(251,245,238,.28)}
+.q-small blockquote{margin:0;font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.3}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr;gap:var(--s5);align-items:start}
+.more-card{margin-top:var(--s5);background:var(--rose-soft);border-radius:var(--r-l);padding:var(--s4)}
+.more-card h3{font-size:1.75rem;margin-bottom:var(--s1)}
+.more-card p{color:var(--navy)}
+.more-card .btns{display:flex;flex-wrap:wrap;gap:12px;margin:var(--s3) 0}
+.more-card a:not(.btn){font-weight:600;text-underline-offset:4px}
+.faq{border-top:1px solid var(--navy)}
+.faq-item{border-bottom:1px solid var(--navy)}
+.faq-item h3{font:inherit}
+.faq-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) 0;background:none;border:0;color:var(--ink);text-align:left;font:400 clamp(1.25rem,2.4vw,1.625rem)/1.25 var(--serif);cursor:pointer;min-height:56px}
+.faq-btn:hover .pm{background:var(--navy);color:var(--on-navy)}
+.pm{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;transition:background-color var(--t-fast),color var(--t-fast),transform var(--t-med) var(--ease)}
+.pm svg{width:18px;height:18px}
+.pm .v{transform-origin:center;transition:transform var(--t-med) var(--ease)}
+.faq-btn[aria-expanded="true"] .pm{transform:rotate(180deg);background:var(--navy);color:var(--on-navy)}
+.faq-btn[aria-expanded="true"] .pm .v{transform:scaleY(0)}
+.faq-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-med) var(--ease),visibility 0s linear var(--t-med)}
+.faq-panel>div{overflow:hidden}
+.faq-panel p{margin:0;padding:0 0 var(--s3);color:var(--ink-muted);max-width:36em}
+.faq-btn[aria-expanded="true"]+.faq-panel{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+
+/* Neem contact op */
+.contact{background:var(--cream-2)}
+.c-grid{display:grid;grid-template-columns:1fr;gap:var(--s3)}
+.c-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--paper);border-radius:var(--r-l);padding:var(--s4);transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
+.c-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-card)}
+.c-ico{width:56px;height:56px;border-radius:50% 50% 50% 8px;background:var(--rose-soft);color:var(--navy);display:grid;place-items:center;margin-bottom:var(--s3)}
+.c-ico svg{width:26px;height:26px}
+.c-card h3{font-size:1.875rem;margin-bottom:var(--s1)}
+.c-card p{color:var(--ink-muted);flex:1}
+.hours{margin-top:var(--s5);display:grid;gap:var(--s2);max-width:46em}
+.hours h3{font-size:clamp(1.75rem,3vw,2.25rem)}
+.hours p{color:var(--ink-muted);margin:0}
+
+/* Footer */
+footer.site{background:var(--navy-deep);color:var(--on-navy);padding:var(--s7) 0 var(--s5);overflow:hidden}
+.f-big{font:italic 400 clamp(2.75rem,10vw,7.5rem)/1 var(--serif);letter-spacing:-.025em;color:var(--rose-on-navy);margin-bottom:var(--s5)}
+.f-row{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center;border-top:1px solid rgba(251,245,238,.22);padding-top:var(--s4)}
+.f-row a{color:var(--on-navy);text-underline-offset:4px}
+.f-row a:hover{color:var(--rose-on-navy)}
+.contact-icons{display:flex;gap:12px}
+.contact-icons a{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(251,245,238,.5);display:grid;place-items:center;transition:background-color var(--t-fast),color var(--t-fast),transform var(--t-med) var(--ease)}
+.contact-icons a:hover{background:var(--rose-on-navy);color:var(--navy-deep);transform:translateY(-3px)}
+.contact-icons svg{width:22px;height:22px}
+
+/* Sticky CTA (mobiel) */
+.sticky-cta{display:none}
+
+/* Scroll-voortgang */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(var(--sp,0));background:var(--rose-deep);z-index:150;pointer-events:none}
+
+/* ============ Beweging: entree ============ */
+.js .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-l{transform:translate3d(-32px,0,0)}
+.js .hero .rv{animation:none}
+
+/* ============ Breakpoints ============ */
+@media (min-width:640px){
+  .row.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .d-grid{grid-template-columns:1fr 1fr}
+  .c-grid{grid-template-columns:1fr 1fr}
+  .q-row{grid-template-columns:1fr 1fr;gap:var(--s6)}
+  .seals{gap:var(--s5)}
+}
+@media (min-width:980px){
+  .hero{padding:var(--s6) 0 var(--s8)}
+  .hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(40px,5vw,88px)}
+  .signup-card{margin-top:var(--s5)}
+  .sec{padding:var(--s8) 0}
+  .about-grid{grid-template-columns:5fr 6fr;gap:clamp(48px,7vw,112px)}
+  .about-text{padding-top:var(--s7)}
+  .d-grid{gap:var(--s4)}
+  .d-card.c2,.d-card.c4{margin-top:var(--s6)}
+  .d-grid{margin-bottom:var(--s6)}
+  .sec-head.split{grid-template-columns:1.2fr 1fr;align-items:end}
+  .certs-in{grid-template-columns:1fr 1.4fr}
+  .how-grid{grid-template-columns:1.2fr 1fr;gap:clamp(48px,7vw,112px)}
+  .call-card{position:sticky;top:calc(var(--nav-h) + 24px)}
+  .faq-grid{grid-template-columns:5fr 7fr;gap:clamp(48px,7vw,112px)}
+  .faq-side{position:sticky;top:calc(var(--nav-h) + 24px)}
+  .c-grid{grid-template-columns:repeat(4,1fr)}
+  .c-card:nth-child(even){margin-top:var(--s5)}
+}
+@media (min-width:980px) and (max-width:1219px){
+  .signup-card .row.two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:979px){
+  .seal{top:-56px;right:8px;width:112px;height:112px}
+  .hero-img{border-radius:96px 24px 24px 24px;margin-top:var(--s5)}
+}
+@media (max-width:860px){
+  :root{--nav-h:64px}
+  .menu-toggle{display:inline-flex}
+  .menu{position:absolute;left:0;right:0;top:var(--nav-h);flex-direction:column;align-items:stretch;gap:0;background:var(--cream);padding:var(--s2) var(--gutter) var(--s3);border-bottom:1px solid var(--line);box-shadow:0 24px 32px -24px rgba(27,37,64,.3);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity var(--t-med) var(--ease),transform var(--t-med) var(--ease),visibility 0s linear var(--t-med)}
+  .menu.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+  .menu a:not(.btn){padding:16px 0;font-size:1.125rem;border-bottom:1px solid var(--line)}
+  .menu a:not(.btn)::after{display:none}
+  .menu a[aria-current="true"]{color:var(--rose-deep)}
+  .menu .btn{margin-top:var(--s2)}
+  html{scroll-padding-bottom:96px}
+  body{padding-bottom:88px}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:120;padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:rgba(251,245,238,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform var(--t-med) var(--ease)}
+  .sticky-cta.away{transform:translateY(110%)}
+  .sticky-cta .btn{width:100%}
+  .brand span:last-child{font-size:.75rem;letter-spacing:.12em}
+  .step{grid-template-columns:56px 1fr;gap:var(--s2)}
+  .step .n{width:56px;height:56px;font-size:1.625rem}
+  .steps::before,.steps .line{left:27px;top:28px}
+  .steps::before{bottom:28px}
+  .steps .line{height:calc(100% - 56px)}
+  .signup-card{box-shadow:6px 6px 0 var(--rose),var(--shadow-card)}
+}
+@media (max-width:359px){
+  .brand span:last-child{display:none}
+}
+@media (max-width:420px){
+  .seals{gap:12px}
+  .seal-item figcaption{font-size:.8125rem}
+}
+
+/* ============ Beweging uit ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .rv{opacity:1;transform:none}
+  .seal .ring{animation:none}
+  .hero-img .ph svg{transform:scale(1.08)!important}
+  .progress{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Mihri's Kraamzorg, naar boven"><span class="mark" aria-hidden="true">M</span><span>Mihri’s Kraamzorg</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+    <nav aria-label="Hoofdmenu" class="menu" id="menu">
+      <a href="#home">Home</a>
+      <a href="#over">Over mij</a>
+      <a href="#diensten">Diensten</a>
+      <a href="#neem-contact-op">Contact</a>
+      <a class="btn rose" href="#direct-aanmelden">Direct Aanmelden</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO + AANMELDEN ================= -->
+<section class="hero" id="home" aria-labelledby="h-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill rv">Persoonlijke kraamzorg aan huis</span>
+      <h1 class="display rv" id="h-hero" style="--d:80ms">Welkom bij <em>Mihri's</em> Kraamzorg</h1>
+      <p class="lead rv" style="--d:160ms">Zorg met liefde, aandacht en vertrouwen voor jou en je baby.</p>
+      <p class="lead rv" style="--d:220ms">We staan klaar met warme, deskundige begeleiding voor een veilige en ontspannen start van het ouderschap.</p>
+      <p class="cta-row rv" style="--d:300ms">
+        <a class="btn" href="#direct-aanmelden">Direct Aanmelden
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#neem-contact-op">Contact</a>
+      </p>
+
+      <div class="hero-img rv" style="--d:380ms">
+        <svg class="seal" viewBox="0 0 132 132" role="img" aria-label="Zorg met liefde, aandacht en vertrouwen">
+          <circle cx="66" cy="66" r="64" fill="#1B2540"/>
+          <g class="ring">
+            <defs><path id="sealpath" d="M66 66 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+            <text font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.2" fill="#E8B4AE"><textPath href="#sealpath" textLength="283" lengthAdjust="spacing">LIEFDE · AANDACHT · VERTROUWEN · </textPath></text>
+          </g>
+          <text x="66" y="80" text-anchor="middle" font-family="Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif" font-style="italic" font-size="40" fill="#FBF5EE">M</text>
+        </svg>
+        <div class="ph" role="img" aria-label="Plaats voor een foto van een kraamverzorgende met een pasgeboren baby">
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E3DD"/><stop offset=".55" stop-color="#EBBDB7"/><stop offset="1" stop-color="#D79A98"/></linearGradient>
+              <radialGradient id="g2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF8EF"/><stop offset="1" stop-color="#FBE9DE"/></radialGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#g1)"/>
+            <circle cx="560" cy="170" r="110" fill="url(#g2)"/>
+            <circle cx="560" cy="170" r="150" fill="none" stroke="#FFF8EF" stroke-opacity=".5" stroke-width="2"/>
+            <circle cx="560" cy="170" r="195" fill="none" stroke="#FFF8EF" stroke-opacity=".3" stroke-width="2"/>
+            <path d="M0 360 C140 290 260 330 380 360 S640 400 800 320 V500 H0Z" fill="#C98480" fill-opacity=".55"/>
+            <path d="M0 410 C160 350 300 400 450 420 S700 430 800 380 V500 H0Z" fill="#8E4B4F" fill-opacity=".75"/>
+            <path d="M0 460 C200 430 360 470 520 462 S720 450 800 470 V500 H0Z" fill="#1B2540"/>
+          </svg>
+          <span class="ph-tag">Hier komt een echte foto</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aanmeldkaartje -->
+    <div class="hero-card rv" style="--d:200ms" id="direct-aanmelden">
+      <div class="signup-card">
+        <h2>Direct aanmelden</h2>
+        <p class="note">We nemen binnen 1 werkdag contact met je op. Velden met <span class="req" aria-hidden="true">*</span><span class="sr">een sterretje</span> zijn verplicht.</p>
+        <form action="send-email.php" id="signup" method="POST" novalidate>
+          <input aria-hidden="true" name="_honey" class="hp" tabindex="-1" type="text" autocomplete="off">
+          <input name="_subject" type="hidden" value="Nieuwe aanmelding via website">
+          <input name="incomplete_submission" type="hidden" value="false">
+
+          <div class="field" data-f="naam">
+            <label class="lbl" for="f-naam">Naam aanstaande moeder <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-naam" name="naam" type="text" autocomplete="name" required aria-describedby="e-naam">
+            <span class="err" id="e-naam"></span>
+          </div>
+          <div class="field" data-f="email">
+            <label class="lbl" for="f-email">E‑mailadres <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+            <span class="err" id="e-email"></span>
+          </div>
+          <div class="row two">
+            <div class="field" data-f="telefoon">
+              <label class="lbl" for="f-telefoon">Telefoon <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-telefoon" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" pattern="^[0-9+\s()\-\ ]{6,}$" required aria-describedby="e-telefoon">
+              <span class="err" id="e-telefoon"></span>
+            </div>
+            <div class="field" data-f="due_date">
+              <label class="lbl" for="f-due">Uitgerekende datum <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-due" name="due_date" type="date" required aria-describedby="e-due_date">
+              <span class="err" id="e-due_date"></span>
+            </div>
+          </div>
+          <div class="row two">
+            <div class="field" data-f="zorgverzekeraar">
+              <label class="lbl" for="f-zv">Zorgverzekeraar</label>
+              <input id="f-zv" name="zorgverzekeraar" type="text" autocomplete="off">
+            </div>
+            <div class="field" data-f="plaats">
+              <label class="lbl" for="f-plaats">Woonplaats</label>
+              <input id="f-plaats" name="plaats" type="text" autocomplete="address-level2">
+            </div>
+          </div>
+          <div class="row two">
+            <div class="field" data-f="bsn">
+              <label class="lbl" for="f-bsn">BSN-nummer</label>
+              <input id="f-bsn" name="bsn" type="text" inputmode="numeric" autocomplete="off">
+            </div>
+            <div class="field" data-f="polisnummer">
+              <label class="lbl" for="f-polis">Polisnummer</label>
+              <input id="f-polis" name="polisnummer" type="text" autocomplete="off">
+            </div>
+          </div>
+          <div class="field" data-f="bericht">
+            <label class="lbl" for="f-bericht">Toelichting (geen medische details)</label>
+            <textarea id="f-bericht" name="bericht" rows="3"></textarea>
+          </div>
+          <div class="consent" data-f="consent">
+            <label for="f-consent">
+              <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
+              <span>Ik ga akkoord dat mijn gegevens worden gebruikt om contact met mij op te nemen over kraamzorg. <span class="req" aria-hidden="true">*</span></span>
+            </label>
+            <span class="err" id="e-consent"></span>
+          </div>
+          <div class="msg" id="form-msg" role="status" aria-live="polite" tabindex="-1"></div>
+          <button class="btn rose" type="submit">Versturen
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OVER MIJ ================= -->
+<section class="sec" id="over" aria-labelledby="h-over">
+  <div class="wrap about-grid">
+    <div class="about-img rv">
+      <span class="blob" aria-hidden="true"></span>
+      <div class="ph" role="img" aria-label="Plaats voor een portretfoto van Mihri">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9E3"/><stop offset="1" stop-color="#E3A8A3"/></linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#g3)"/>
+          <circle cx="200" cy="210" r="120" fill="#FFF8EF" fill-opacity=".75"/>
+          <circle cx="200" cy="210" r="168" fill="none" stroke="#FFF8EF" stroke-opacity=".5" stroke-width="2"/>
+          <path d="M-20 520 V400 C40 330 120 330 200 350 C280 330 360 330 420 400 V520Z" fill="#8E4B4F" fill-opacity=".85"/>
+          <path d="M-20 520 V450 C80 410 160 430 200 440 C260 420 340 410 420 450 V520Z" fill="#1B2540"/>
+        </svg>
+        <span class="ph-tag">Hier komt een echte foto</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="eyebrow rv">Kennismaken</p>
+      <h2 class="h2 rv" id="h-over" style="--d:60ms">Over <em>mij</em></h2>
+      <div style="height:var(--s4)"></div>
+      <p class="serif-lead rv" style="--d:120ms">Mijn naam is <strong>Mihri</strong> en ik ben trotse eigenaresse van Mihri’s Kraamzorg. Met liefde en toewijding begeleid ik gezinnen in één van de meest bijzondere periodes van hun leven: de eerste dagen na de geboorte van hun kindje.</p>
+      <p class="rv" style="--d:180ms">Ik werk met warmte, rust en aandacht, zodat jij je volledig kunt richten op het herstel en het genieten van je baby. Bij mij krijg je geen standaard zorg, maar <strong>échte aandacht</strong>, afgestemd op jouw wensen en behoeften.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIENSTEN ================= -->
+<section class="sec diensten" id="diensten" aria-labelledby="h-diensten">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <p class="eyebrow rv">Wat ik doe</p>
+        <h2 class="h2 rv" id="h-diensten" style="--d:60ms">Mijn <em>Diensten</em></h2>
+      </div>
+      <p class="lead rv" style="--d:120ms">Persoonlijke kraamzorg afgestemd op jouw behoeften en wensen.</p>
+    </div>
+    <div class="d-grid">
+      <article class="d-card c1 rv">
+        <span class="no" aria-hidden="true">01</span>
+        <h3>Kraamzorg aan huis</h3>
+        <p class="note">Persoonlijke zorg op maat, afgestemd op jouw gezin en behoeften.</p>
+        <ul><li>Verzorging van moeder en baby</li><li>Huishoudelijke ondersteuning</li><li>Begeleiding bij het herstel</li></ul>
+      </article>
+      <article class="d-card c2 rv" style="--d:100ms">
+        <span class="no" aria-hidden="true">02</span>
+        <h3>Intake tijdens zwangerschap</h3>
+        <p class="note">Uitgebreide kennismaking en planning voor een rustige start.</p>
+        <ul><li>Persoonlijk gesprek over verwachtingen</li><li>Planning van de kraamperiode</li><li>Bespreking van voorkeuren</li></ul>
+      </article>
+      <article class="d-card c3 rv">
+        <span class="no" aria-hidden="true">03</span>
+        <h3>Ondersteuning bij voeding</h3>
+        <p class="note">Professionele begeleiding bij (borst)voeding en ritme.</p>
+        <ul><li>Borstvoeding begeleiding</li><li>Flesvoeding ondersteuning</li><li>Ritme en slaapadvies</li></ul>
+      </article>
+      <article class="d-card c4 rv" style="--d:100ms">
+        <span class="no" aria-hidden="true">04</span>
+        <h3>Rust &amp; structuur</h3>
+        <p class="note">Creëren van een veilige en rustige omgeving voor het hele gezin.</p>
+        <ul><li>Praktische tips en advies</li><li>Structuur in de dag</li><li>Emotionele ondersteuning</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICERINGEN ================= -->
+<div class="certs" id="certificeringen">
+  <div class="wrap certs-in">
+    <h2 class="rv">Onze certificeringen</h2>
+    <!-- Vervangen door de officiële logo's zodra die als los bestand beschikbaar zijn -->
+    <div class="seals">
+      <figure class="seal-item rv" style="--d:60ms">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F0D5D0"/><circle cx="60" cy="60" r="46" fill="none" stroke="#1B2540" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><text x="60" y="68" text-anchor="middle" font-family="Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif" font-size="26" fill="#1B2540">SBB</text></svg>
+        <figcaption>SBB Erkend leerbedrijf</figcaption>
+      </figure>
+      <figure class="seal-item rv" style="--d:140ms">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#1B2540"/><circle cx="60" cy="60" r="46" fill="none" stroke="#E8B4AE" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><text x="60" y="68" text-anchor="middle" font-family="Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif" font-size="26" fill="#FBF5EE">KIWA</text></svg>
+        <figcaption>KIWA gecertificeerd</figcaption>
+      </figure>
+      <figure class="seal-item rv" style="--d:220ms">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E3A8A3"/><circle cx="60" cy="60" r="46" fill="none" stroke="#1B2540" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><text x="60" y="68" text-anchor="middle" font-family="Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif" font-size="26" fill="#1B2540">KCKZ</text></svg>
+        <figcaption>KCKZ Kenniscentrum Kraamzorg</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HOE WERKT HET ================= -->
+<section class="sec" id="aanmelden" aria-labelledby="h-hoe">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow rv">In drie stappen</p>
+      <h2 class="h2 rv" id="h-hoe" style="--d:60ms">Hoe werkt het <em>aanmelden?</em></h2>
+    </div>
+    <div class="how-grid">
+      <div>
+        <h3 class="sr">Hoe werkt het?</h3>
+        <ol class="steps" id="steps">
+          <span class="line" id="steps-line" aria-hidden="true"></span>
+          <li class="step rv">
+            <span class="n" aria-hidden="true">1</span>
+            <div><h3>Intake gesprek</h3><p>Een persoonlijk gesprek tijdens je zwangerschap om kennis te maken en je wensen te bespreken.</p></div>
+          </li>
+          <li class="step rv">
+            <span class="n" aria-hidden="true">2</span>
+            <div><h3>Planning maken</h3><p>Samen stellen we een kraamzorgplan op dat past bij jouw gezin en behoeften.</p></div>
+          </li>
+          <li class="step rv">
+            <span class="n" aria-hidden="true">3</span>
+            <div><h3>Kraamperiode</h3><p>Professionele begeleiding en zorg in de eerste dagen na de bevalling.</p></div>
+          </li>
+        </ol>
+      </div>
+      <aside class="call-card dark rv" aria-labelledby="h-call">
+        <h3 id="h-call">Neem contact op</h3>
+        <p>Ben je zwanger en wil je graag kennismaken? Neem gerust contact op voor een vrijblijvend gesprek.</p>
+        <div class="call-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2c-3.2-.34-6.29-1.8-8.82-4.33S7.34 12.38 7 9.18A2 2 0 0 1 9 7h3a1 1 0 0 1 1 .76l.5 2a1 1 0 0 1-.27.95l-1.2 1.2a12 12 0 0 0 5.4 5.4l1.2-1.2a1 1 0 0 1 .95-.27l2 .5a1 1 0 0 1 .76 1z"/></svg>
+          <div><strong>Bel direct:</strong><a href="tel:+31612345678">06 12 34 56 78</a></div>
+        </div>
+        <div class="call-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 7l-9 6-9-6"/></svg>
+          <div><strong>E-mail:</strong><a href="mailto:info@mihri-kraamzorg.nl">info@mihri-kraamzorg.nl</a></div>
+        </div>
+        <div class="call-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+          <div><strong>Of gebruik het aanmeldformulier</strong><a class="inline" href="#direct-aanmelden">Naar het formulier</a></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ERVARINGEN ================= -->
+<section class="sec quotes dark" id="ervaringen" aria-labelledby="h-erv">
+  <div class="bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+      <circle cx="1240" cy="140" r="260" fill="#26325A"/>
+      <circle cx="1240" cy="140" r="340" fill="none" stroke="#26325A" stroke-width="2"/>
+      <circle cx="140" cy="760" r="180" fill="#26325A" fill-opacity=".7"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="q-head">
+      <p class="eyebrow rv">Wat gezinnen zeggen</p>
+      <h2 class="h2 rv" id="h-erv" style="--d:60ms">Ervaringen van <em>moeders</em></h2>
+    </div>
+    <figure class="q-big rv">
+      <svg class="qm" viewBox="0 0 64 48" fill="currentColor" aria-hidden="true"><path d="M0 48V28C0 12 9 2 26 0v9C17 11 14 16 14 22h12v26H0zm38 0V28C38 12 47 2 64 0v9C55 11 52 16 52 22h12v26H38z"/></svg>
+      <blockquote>“Zó liefdevol en professioneel. We voelden ons echt gezien.”</blockquote>
+      <figcaption>Sanne</figcaption>
+    </figure>
+    <div class="q-row">
+      <figure class="q-small rv" style="--d:60ms"><blockquote>“Heldere uitleg en rust in huis — precies wat we nodig hadden.”</blockquote><figcaption>Elif</figcaption></figure>
+      <figure class="q-small rv" style="--d:140ms"><blockquote>“Fantastische begeleiding bij voeding en herstel.”</blockquote><figcaption>Naomi</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="contact" aria-labelledby="h-faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <p class="eyebrow rv">Antwoorden</p>
+      <h2 class="h2 rv" id="h-faq" style="--d:60ms">Veelgestelde <em>Vragen</em></h2>
+      <div class="more-card rv" style="--d:120ms">
+        <h3>Nog meer vragen?</h3>
+        <p>Neem gerust contact op voor een persoonlijk gesprek</p>
+        <div class="btns">
+          <a href="mailto:mihriskraamzorg@hotmail.com" class="btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 7l-9 6-9-6"/></svg>E-mail sturen</a>
+          <a href="tel:+31612345678" class="btn ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2c-3.2-.34-6.29-1.8-8.82-4.33S7.34 12.38 7 9.18A2 2 0 0 1 9 7h3a1 1 0 0 1 1 .76l.5 2a1 1 0 0 1-.27.95l-1.2 1.2a12 12 0 0 0 5.4 5.4l1.2-1.2a1 1 0 0 1 .95-.27l2 .5a1 1 0 0 1 .76 1z"/></svg>Bellen</a>
+        </div>
+        <p style="margin:0">Volg ons op Instagram: <a href="https://instagram.com/mihriskraamzorg" rel="noopener" target="_blank">@mihriskraamzorg</a></p>
+      </div>
+    </div>
+    <div class="faq rv" id="faq" style="--d:100ms">
+      <div class="faq-item">
+        <h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="a1" id="q1"><span>Wanneer moet ik me aanmelden?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12"/><path class="v" d="M9 3v12"/></svg></span></button></h3>
+        <div class="faq-panel" id="a1" role="region" aria-labelledby="q1"><div><p>Het beste kun je je aanmelden tussen de 20e en 28e week van je zwangerschap. Dit geeft ons voldoende tijd om een intake gesprek te plannen en alles goed voor te bereiden.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="a2" id="q2"><span>Wat kost kraamzorg?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12"/><path class="v" d="M9 3v12"/></svg></span></button></h3>
+        <div class="faq-panel" id="a2" role="region" aria-labelledby="q2"><div><p>Kraamzorg wordt vergoed vanuit je basisverzekering. Je betaalt alleen je eigen risico. De exacte kosten hangen af van je verzekeraar en verzekeringspakket.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="a3" id="q3"><span>Hoe lang duurt de kraamperiode?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12"/><path class="v" d="M9 3v12"/></svg></span></button></h3>
+        <div class="faq-panel" id="a3" role="region" aria-labelledby="q3"><div><p>De kraamperiode duurt standaard 8 dagen na de bevalling. Dit kan verlengd worden tot 10 dagen als dit medisch noodzakelijk is.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="a4" id="q4"><span>Wat doet een kraamverzorgende precies?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12"/><path class="v" d="M9 3v12"/></svg></span></button></h3>
+        <div class="faq-panel" id="a4" role="region" aria-labelledby="q4"><div><p>Ik help je bij de verzorging van je baby, begeleid je bij het herstel, ondersteun bij borstvoeding of flesvoeding, en help met lichte huishoudelijke taken.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="a5" id="q5"><span>Kun je ook 's nachts komen?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12"/><path class="v" d="M9 3v12"/></svg></span></button></h3>
+        <div class="faq-panel" id="a5" role="region" aria-labelledby="q5"><div><p>Ja, ik bied ook nachtzorg aan. Dit is vooral handig in de eerste dagen na de bevalling voor extra ondersteuning en rust.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEEM CONTACT OP ================= -->
+<section class="sec contact" id="neem-contact-op" aria-labelledby="h-nco">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow rv">Altijd welkom</p>
+      <h2 class="h2 rv" id="h-nco" style="--d:60ms">Neem Contact <em>Op</em></h2>
+    </div>
+    <div class="c-grid">
+      <div class="c-card rv">
+        <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 7l-9 6-9-6"/></svg></span>
+        <h3>E-mail</h3>
+        <p>Stuur een bericht en ik neem binnen 1 werkdag contact met je op.</p>
+        <a href="mailto:mihriskraamzorg@hotmail.com" class="btn">E-mail sturen</a>
+      </div>
+      <div class="c-card rv" style="--d:80ms">
+        <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2c-3.2-.34-6.29-1.8-8.82-4.33S7.34 12.38 7 9.18A2 2 0 0 1 9 7h3a1 1 0 0 1 1 .76l.5 2a1 1 0 0 1-.27.95l-1.2 1.2a12 12 0 0 0 5.4 5.4l1.2-1.2a1 1 0 0 1 .95-.27l2 .5a1 1 0 0 1 .76 1z"/></svg></span>
+        <h3>Telefoon</h3>
+        <p>Bel direct voor vragen of om een afspraak te maken.</p>
+        <a href="tel:+31612345678" class="btn ghost">Bellen</a>
+      </div>
+      <div class="c-card rv" style="--d:160ms">
+        <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.8A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.9.7a3.5 3.5 0 0 1-1.6-1.6l.7-.9-1-2L9 9.5z"/></svg></span>
+        <h3>WhatsApp</h3>
+        <p>Stuur een bericht via WhatsApp voor snelle communicatie.</p>
+        <a href="https://wa.me/31612345678" class="btn" target="_blank" rel="noopener">WhatsApp<span class="sr"> (opent in een nieuw tabblad)</span></a>
+      </div>
+      <div class="c-card rv" style="--d:240ms">
+        <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
+        <h3>Instagram</h3>
+        <p>Volg ons voor updates en inspiratie.</p>
+        <a href="https://instagram.com/mihriskraamzorg" class="btn" target="_blank" rel="noopener">Instagram<span class="sr"> (opent in een nieuw tabblad)</span></a>
+      </div>
+    </div>
+    <div class="hours rv">
+      <h3>Wanneer kun je contact opnemen?</h3>
+      <p>Ik ben beschikbaar voor vragen en intake gesprekken tijdens kantooruren. Voor dringende vragen buiten kantooruren kun je altijd een bericht achterlaten.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site dark">
+  <div class="wrap">
+    <p class="f-big" aria-hidden="true">Mihri’s Kraamzorg</p>
+    <div class="f-row">
+      <div>© <span id="y"></span> Mihri's Kraamzorg • <a href="privacy-policy.html">Privacy</a></div>
+      <div class="contact-icons">
+        <a aria-label="E‑mail ons" href="mailto:mihriskraamzorg@hotmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 7l-9 6-9-6"/></svg></a>
+        <a aria-label="Bel ons" href="tel:+31612345678"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2c-3.2-.34-6.29-1.8-8.82-4.33S7.34 12.38 7 9.18A2 2 0 0 1 9 7h3a1 1 0 0 1 1 .76l.5 2a1 1 0 0 1-.27.95l-1.2 1.2a12 12 0 0 0 5.4 5.4l1.2-1.2a1 1 0 0 1 .95-.27l2 .5a1 1 0 0 1 .76 1z"/></svg></a>
+        <a aria-label="WhatsApp" href="https://wa.me/31612345678" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.8A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.9.7a3.5 3.5 0 0 1-1.6-1.6l.7-.9-1-2L9 9.5z"/></svg></a>
+        <a aria-label="Instagram" href="https://instagram.com/mihriskraamzorg" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta">
+  <a class="btn rose" href="#direct-aanmelden">Direct aanmelden
+    <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('y').textContent=new Date().getFullYear();
+
+  /* ---- Menu (mobiel) ---- */
+  var toggle=document.querySelector('.menu-toggle'),menu=document.getElementById('menu');
+  function setMenu(open){toggle.setAttribute('aria-expanded',open);menu.classList.toggle('open',open)}
+  toggle.addEventListener('click',function(){setMenu(toggle.getAttribute('aria-expanded')!=='true')});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setMenu(false);toggle.focus()}});
+  // Op mobiel is het menu verborgen (visibility) tot het open is; op desktop altijd zichtbaar.
+
+  /* ---- Entree bij scrollen ---- */
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if(reduce||!('IntersectionObserver' in window)){rv.forEach(function(el){el.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }
+
+  /* ---- Scroll: voortgang, header, parallax, stappenlijn ---- */
+  var prog=document.getElementById('progress'),header=document.querySelector('header.site'),
+      img=document.querySelector('.hero-img'),steps=document.getElementById('steps'),
+      ticking=false;
+  function onScroll(){
+    var st=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+    header.classList.toggle('scrolled',st>8);
+    if(!reduce){
+      prog.style.setProperty('--sp',h>0?(st/h).toFixed(4):0);
+      if(img){var r=img.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight){var p=(r.top+r.height/2-window.innerHeight/2)/window.innerHeight;img.style.setProperty('--py',(p*-28).toFixed(1)+'px')}}
+    }
+    var r2=steps.getBoundingClientRect(),vh=window.innerHeight;
+    var f=reduce?1:Math.min(1,Math.max(0,(vh*.7-r2.top)/r2.height));
+    steps.style.setProperty('--p',f.toFixed(3));
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  window.addEventListener('resize',onScroll);onScroll();
+
+  /* ---- Actieve menulink ---- */
+  var links={};[].forEach.call(menu.querySelectorAll('a[href^="#"]:not(.btn)'),function(a){links[a.getAttribute('href').slice(1)]=a});
+  var spyMap={home:'home',over:'over',diensten:'diensten','neem-contact-op':'neem-contact-op'};
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].removeAttribute('aria-current')});var a=links[e.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(spyMap).forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el)});
+  }
+
+  /* ---- Sticky CTA (mobiel): weg zodra het formulier in beeld is ---- */
+  var sticky=document.getElementById('sticky-cta'),card=document.getElementById('direct-aanmelden'),ftr=document.querySelector('footer.site');
+  if('IntersectionObserver' in window){
+    var vis={};
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id||'f']=e.isIntersecting});sticky.classList.toggle('away',!!(vis['direct-aanmelden']||vis['f']))},{threshold:.15});
+    so.observe(card);ftr.id=ftr.id||'f';so.observe(ftr);
+  }
+
+  /* ---- FAQ ---- */
+  [].forEach.call(document.querySelectorAll('.faq-btn'),function(b){
+    b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+  });
+
+  /* ---- Formulier: validatie (verzenden is hier nog een stub) ---- */
+  var form=document.getElementById('signup'),msg=document.getElementById('form-msg');
+  var due=form.elements['due_date'];
+  var d=new Date();due.min=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>';
+  var rules={
+    naam:function(v){return v.trim()?'':'Vul je naam in'},
+    email:function(v){if(!v.trim())return 'Vul je e-mailadres in';return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl'},
+    telefoon:function(v){if(!v.trim())return 'Vul je telefoonnummer in';return /^[0-9+\s()\-]{6,}$/.test(v.trim())?'':'Vul een geldig telefoonnummer in, bijvoorbeeld 06 12345678'},
+    due_date:function(v){if(!v)return 'Kies je uitgerekende datum';return ''},
+    consent:function(v,el){return el.checked?'':'Vink aan dat je akkoord gaat, anders kunnen we geen contact opnemen'}
+  };
+  function check(name){
+    var el=form.elements[name],box=el.closest('[data-f]'),err=document.getElementById('e-'+name),m=rules[name](el.value,el);
+    box.classList.toggle('invalid',!!m);
+    el.setAttribute('aria-invalid',m?'true':'false');
+    err.innerHTML=m?icon+m:'';
+    return m;
+  }
+  Object.keys(rules).forEach(function(n){
+    var el=form.elements[n];
+    el.addEventListener('blur',function(){if(el.value||el.dataset.touched||el.type==='checkbox'&&el.dataset.touched)check(n)});
+    el.addEventListener('input',function(){el.dataset.touched='1';if(el.closest('[data-f]').classList.contains('invalid'))check(n)});
+    el.addEventListener('change',function(){el.dataset.touched='1';if(el.closest('[data-f]').classList.contains('invalid'))check(n)});
+  });
+  function show(text,type){msg.className='msg '+type;msg.textContent=text}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(form.elements['_honey'].value)return; // bot
+    var first=null,n=0;
+    Object.keys(rules).forEach(function(k){if(check(k)){n++;if(!first)first=form.elements[k]}});
+    if(n){
+      show(n===1?'Er ontbreekt nog 1 gegeven. Controleer het veld hieronder.':'Vul alle verplichte velden in (aangegeven met *). Er ontbreken nog '+n+' gegevens.','error');
+      first.focus();return;
+    }
+    // STUB: hier komt later het echte versturen (send-email.php). Nu alleen bevestiging.
+    var btn=form.querySelector('button[type=submit]');btn.disabled=true;
+    show('Versturen…','success');
+    setTimeout(function(){
+      btn.disabled=false;form.reset();
+      [].forEach.call(form.querySelectorAll('[data-touched]'),function(el){delete el.dataset.touched});
+      show('Bedankt! We nemen binnen 1 werkdag contact met je op.','success');
+      msg.focus();
+    },700);
+  });
+})();
+</script>
+</body>
+</html>
