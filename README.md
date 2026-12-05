@@ -1,179 +1,68 @@
-# 🌸 Mihri's Kraamzorg Website
+# Mihri's Kraamzorg
 
-Een professionele website voor Mihri's Kraamzorg, gebouwd met moderne webtechnieken en optimaal voor gebruikerservaring.
+Website van Mihri's Kraamzorg: persoonlijke kraamzorg aan huis. Een statische site met een kleine serverfunctie voor het aanmeldformulier.
 
-## 🚀 Features
+## Stack
 
-- **Responsive Design** - Werkt perfect op alle apparaten
-- **Direct Aanmelden** - Eenvoudig aanmeldformulier voor kraamzorg
-- **Privacy Policy** - Volledige GDPR-compliant privacy informatie
-- **Performance Geoptimaliseerd** - Snelle laadtijden en optimale Core Web Vitals
-- **Toegankelijk** - Voldoet aan WCAG richtlijnen
+- Statische HTML, CSS en vanilla JavaScript, zonder buildstap en zonder externe scripts, lettertypen of CDN's.
+- Hosting op Vercel (regio Frankfurt, zie `vercel.json`), met beveiligingsheaders en een strikte Content-Security-Policy.
+- Serverfunctie `api/aanmelding.js` (Node 22): valideert het formulier en stuurt de aanmelding per e-mail via Brevo (EU).
+- Geen cookies, geen analytics.
 
-## 🛠️ Technische Stack
-
-- **HTML5** - Semantische markup
-- **CSS3** - Moderne styling met CSS variabelen
-- **Vanilla JavaScript** - Geen externe dependencies
-- **GitHub Actions** - Automatische CI/CD pipeline
-- **Lighthouse CI** - Performance monitoring
-
-## 📁 Project Structuur
+## Structuur
 
 ```
-MihrisKraamzorg/
-├── .github/
-│   ├── workflows/
-│   │   └── ci-cd.yml          # CI/CD pipeline
-│   └── ISSUE_TEMPLATE/        # Issue templates
-├── index.html                  # Hoofdpagina website
-├── privacy-policy.html         # Privacy policy pagina
-├── .lighthouserc.json         # Lighthouse CI configuratie
-└── README.md                  # Deze documentatie
+index.html            Hoofdpagina met het aanmeldformulier
+bedankt.html          Bevestiging na een geslaagde aanmelding
+privacy-policy.html   Privacybeleid
+assets/               Logo's van de certificeringen
+api/aanmelding.js     Serverfunctie voor het formulier
+test/                 Tests voor de serverfunctie
+docs/                 PRD, besluiten, ontwerpen en onderzoek
+robots.txt            Zoekmachine-instructies
+vercel.json           Headers en regio
 ```
 
-## 🔄 Development Workflow
+## Lokaal draaien
 
-### Branch Strategy
-```
-main (production)
-├── development (hoofdbranch)
-└── feature/* (feature branches)
-```
+Statische pagina's bekijken:
 
-### Workflow Stappen
-1. **Feature Development**
-   ```bash
-   git checkout development
-   git checkout -b feature/nieuwe-functionaliteit
-   # Ontwikkel en test
-   git commit -m "Add new feature"
-   git push origin feature/nieuwe-functionaliteit
-   ```
-
-2. **Pull Request**
-   - Maak PR van feature branch naar development
-   - Gebruik de PR template
-   - Wacht op code review en goedkeuring
-
-3. **Development Deployment**
-   - Na merge naar development wordt automatisch gedeployed
-   - CI/CD pipeline voert alle tests uit
-
-4. **Production Release**
-   - Maak PR van development naar main
-   - Na goedkeuring wordt automatisch gedeployed naar productie
-
-## 🧪 Testing & Quality
-
-### Automatische Tests
-- **HTML Validation** - W3C HTML validator
-- **CSS Validation** - Stylelint checks
-- **Accessibility** - Pa11y accessibility testing
-- **Performance** - Lighthouse CI performance monitoring
-- **Security** - Trivy vulnerability scanning
-- **Link Checking** - Broken link detection
-
-### Performance Metrics
-- **First Contentful Paint** < 2s
-- **Largest Contentful Paint** < 4s
-- **Cumulative Layout Shift** < 0.1
-- **Total Blocking Time** < 300ms
-
-## 🚀 Deployment
-
-### Development Environment
-- Automatisch na push naar `development` branch
-- HTML minificatie en optimalisatie
-- Artifact upload voor 30 dagen
-
-### Production Environment
-- Automatisch na merge naar `main` branch
-- Volledige optimalisatie inclusief critical CSS
-- Artifact upload voor 90 dagen
-- Performance monitoring en validatie
-
-## 🔧 Lokale Ontwikkeling
-
-### Vereisten
-- Python 3.x (voor lokale server)
-- Node.js 18+ (voor tools)
-
-### Setup
 ```bash
-# Clone repository
-git clone https://github.com/TASoftware7/MihrisKraamzorg.git
-cd MihrisKraamzorg
-
-# Start lokale server
-python3 -m http.server 3000
-
-# Open in browser
-open http://localhost:3000/index.html
+python3 -m http.server 8010 --bind 127.0.0.1
 ```
 
-### Development Tools
+Open daarna `http://127.0.0.1:8010`. Het formulier roept `/api/aanmelding` aan; die route bestaat alleen op Vercel (of met `vercel dev`). Met de eenvoudige server krijg je bij het versturen een foutmelding, dat is verwacht.
+
+Tests van de serverfunctie:
+
 ```bash
-# HTML validatie
-npm install -g html-validate
-html-validate *.html
-
-# Performance testing
-npm install -g @lhci/cli
-lhci autorun
+npm test
 ```
 
-## 📋 Issue Management
+## Omgevingsvariabelen
 
-### Bug Reports
-- Gebruik de bug report template
-- Voeg screenshots en console logs toe
-- Specificeer browser en OS
+Instellen in Vercel (Project Settings, Environment Variables). Zet nooit waarden in git.
 
-### Feature Requests
-- Gebruik de feature request template
-- Beschrijf het probleem en de gewenste oplossing
-- Voeg mockups toe indien mogelijk
+| Naam | Betekenis |
+| --- | --- |
+| `BREVO_API_KEY` | API-sleutel van Brevo voor het versturen van de e-mail |
+| `MAIL_TO` | Adres dat de aanmeldingen ontvangt |
+| `MAIL_FROM` | Afzenderadres, geverifieerd bij Brevo |
 
-## 🔒 Privacy & Compliance
+Ontbreekt er een, dan geeft de functie een 500 en toont de site een melding met bel- en mailalternatief.
 
-- **GDPR Compliant** - Volledige privacy policy
-- **Cookie Management** - Transparante cookie handling
-- **Data Protection** - Veilige verwerking van persoonlijke gegevens
-- **User Rights** - Duidelijke uitleg van gebruikersrechten
+## Deploy
 
-## 📞 Contact
+Vercel deployt vanuit de repository. Pull requests krijgen een previewomgeving; productie volgt na akkoord van de eigenaar. Controleer na een deploy het formulier met een testaanmelding.
 
-Voor vragen over de website of privacy:
-- **E-mail:** info@mihri-kraamzorg.nl
-- **Telefoon:** +31612345678
+## Formuliercontract
 
-## 📄 Licentie
+`POST /api/aanmelding` met JSON. `200 {ok:true}` leidt naar `bedankt.html`. `400` bevat `fields` met de velden die niet kloppen. `429` en `5xx` tonen een melding met bellen of mailen als alternatief. Details staan in `docs/backend-aanmelding.md`.
 
-Dit project is eigendom van Mihri's Kraamzorg. Alle rechten voorbehouden.
+## Privacy
 
----
+Het formulier vraagt optioneel om BSN en polisnummer, alleen om de kraamzorg aan te vragen. Het privacybeleid staat in `privacy-policy.html`. Openstaande punten die de klant moet bevestigen staan in `docs/open-punten-privacy.md`.
 
-## 🆘 Troubleshooting
+## Kwaliteit
 
-### Veelvoorkomende Problemen
-
-**Website laadt niet lokaal**
-```bash
-# Controleer of poort 3000 vrij is
-lsof -i :3000
-# Of gebruik een andere poort
-python3 -m http.server 8000
-```
-
-**GitHub Actions falen**
-- Controleer de workflow logs
-- Zorg dat alle secrets correct zijn ingesteld
-- Verifieer dat Node.js versie 18+ wordt gebruikt
-
-**Performance issues**
-- Gebruik Lighthouse CI voor lokale testing
-- Controleer Core Web Vitals
-- Optimaliseer afbeeldingen en CSS
-
-Voor meer hulp, raadpleeg de GitHub Issues of neem contact op met het development team.
+Tests, lint en controle in de browser (toetsenbord, schermlezer, 390 en 1440 px) horen bij elke wijziging. Commits volgen Conventional Commits; nooit direct naar `main`.
