@@ -1,1 +1,12 @@
 .vercel
+
+# Artek
+.env
+.env.*
+*.pem
+*.key
+secrets/
+evals/results/
+.DS_Store
+!.env.example
+.playwright-mcp/
