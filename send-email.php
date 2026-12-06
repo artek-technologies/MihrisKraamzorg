@@ -57,7 +57,7 @@ if (!filter_var($input['email'], FILTER_VALIDATE_EMAIL)) {
 }
 
 // Prepare email content
-$to = 'mihriskraamzorg@hotmail.com';
+$to = 'info@mihriskraamzorg.nl';
 $subject = 'Nieuwe aanmelding kraamzorg via website';
 
 $message = "Nieuwe aanmelding ontvangen via de website:\n\n";
@@ -106,12 +106,12 @@ if ($mail_sent) {
     $user_message .= "We hebben je aanmelding ontvangen en nemen binnen 1 werkdag contact met je op.\n\n";
     $user_message .= "Met vriendelijke groet,\n";
     $user_message .= "Mihri's Kraamzorg\n";
-    $user_message .= "mihriskraamzorg@hotmail.com\n";
+    $user_message .= "info@mihriskraamzorg.nl\n";
     $user_message .= "06-12345678";
     
     $user_headers = [
         'From: Mihri\'s Kraamzorg <noreply@' . $_SERVER['HTTP_HOST'] . '>',
-        'Reply-To: mihriskraamzorg@hotmail.com',
+        'Reply-To: info@mihriskraamzorg.nl',
         'Content-Type: text/plain; charset=UTF-8',
         'X-Mailer: PHP/' . phpversion(),
         'MIME-Version: 1.0'
